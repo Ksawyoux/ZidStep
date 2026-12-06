@@ -15,11 +15,11 @@ body[data-family="enterprise"] { --pa: #5b47d1; --pa-soft: #efecfd; --pa-ink: #4
 .pp-hero { position: relative; overflow: hidden; padding: 88px 0 44px; color: #fff; background: #141518; isolation: isolate; }
 .pp-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .pp-hero.pp-launch { background: #131417; }
-.pp-hero.pp-launch::before { background: radial-gradient(60% 80% at 78% 40%, rgba(110, 178, 240, .28), transparent 70%), radial-gradient(40% 60% at 10% 110%, rgba(110, 178, 240, .10), transparent 70%); }
+.pp-hero.pp-launch::before { background: linear-gradient(160deg, #1b1d22 0%, #111215 100%); }
 .pp-hero.pp-business { background: #0b2558; }
-.pp-hero.pp-business::before { background: radial-gradient(60% 90% at 80% 35%, rgba(86, 150, 255, .45), transparent 70%), linear-gradient(160deg, #0d2c6b 0%, #0a1f4a 100%); }
+.pp-hero.pp-business::before { background: linear-gradient(160deg, #0d2c6b 0%, #0a1f4a 100%); }
 .pp-hero.pp-enterprise { background: #1c1640; }
-.pp-hero.pp-enterprise::before { background: radial-gradient(60% 90% at 80% 35%, rgba(150, 128, 255, .42), transparent 70%), linear-gradient(160deg, #271d57 0%, #17123a 100%); }
+.pp-hero.pp-enterprise::before { background: linear-gradient(160deg, #271d57 0%, #17123a 100%); }
 
 .pp-sub { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; padding: 14px 0 0; }
 .pp-back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; color: rgba(255, 255, 255, .86); }
