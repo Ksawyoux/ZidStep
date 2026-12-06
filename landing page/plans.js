@@ -17,7 +17,7 @@
   const EN = window.ZS_EN || {};
 
   // Where the tier actions lead. The demo's Plans screen exists; it cannot preselect a family or tier.
-  const DEMO_PLANS = '../index.html#plans';
+  const DEMO_PLANS = '../dashboard.html#plans';
 
   let lang = 'fr';
   let billing = 'monthly';
@@ -86,7 +86,7 @@
   const attrEls = $$('[aria-label]').filter((el) => !el.closest(SKIP) && el.id !== 'menuBtn' && el.id !== 'lang')
     .map((el) => ({ el, fr: el.getAttribute('aria-label') }));
   // header and footer links into the homepage or another family page get the language added
-  const keepLinks = $$('a[href]').filter((a) => !a.closest('#main') && /^(index|launch|business|enterprise)\.html/.test(a.getAttribute('href')))
+  const keepLinks = $$('a[href]').filter((a) => !a.closest('#main') && /^(?:\.\.\/index|launch|business|enterprise)\.html/.test(a.getAttribute('href')))
     .map((a) => ({ a, base: a.getAttribute('href') }));
 
   function applyChrome() {

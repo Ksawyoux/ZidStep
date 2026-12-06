@@ -847,9 +847,9 @@ details.why p{margin:8px 0 0}
         localStorage.setItem('zs.track', JSON.stringify('launch'));
         localStorage.removeItem(KEY);
       } catch (e) { /* if storage is blocked the dashboard falls back to its sample company */ }
-      $('#layer').innerHTML = `<div class="scrim"><div class="dialog center" role="dialog" aria-modal="true" aria-labelledby="dlgH"><div style="width:44px;height:44px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;margin:4px auto 14px">${ic('check')}</div><h2 id="dlgH">Application received</h2><p style="color:var(--ink-2);margin:0 0 18px">Submitted in ${app.took}. Opening your Launch dashboard…</p><a class="btn primary" href="../index.html#formation" id="toDash">Go to my dashboard${ic('arrow')}</a></div></div>`;
+      $('#layer').innerHTML = `<div class="scrim"><div class="dialog center" role="dialog" aria-modal="true" aria-labelledby="dlgH"><div style="width:44px;height:44px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;margin:4px auto 14px">${ic('check')}</div><h2 id="dlgH">Application received</h2><p style="color:var(--ink-2);margin:0 0 18px">Submitted in ${app.took}. Opening your Launch dashboard…</p><a class="btn primary" href="../dashboard.html#formation" id="toDash">Go to my dashboard${ic('arrow')}</a></div></div>`;
       $('#toDash').focus();
-      setTimeout(() => { location.href = '../index.html#formation'; }, 1800);
+      setTimeout(() => { location.href = '../dashboard.html#formation'; }, 1800);
     }, 1500);
   }
 
