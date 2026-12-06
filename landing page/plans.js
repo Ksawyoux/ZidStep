@@ -45,8 +45,8 @@
     details: (n) => L(`Voir le détail de ${n}`, `View ${n} details`),
     demoNote: L("La démo s'ouvre sur son écran Formules, en anglais, avec des données bancaires simulées.", 'The demo opens on its Plans screen, in English, with simulated banking data.'),
     caveat: L(
-      "L'ouverture du compte, l'émission des cartes, l'exécution des paiements et les contrôles de cartes dépendent de l'accord de CIH et des services bancaires disponibles. Aucun crédit, aucune approbation et aucun délai d'activation ne sont garantis. Les visuels de cartes sont des illustrations.",
-      'CIH approval and available banking capabilities determine account opening, card issuance, payment execution and card controls. No credit, approval or activation time is guaranteed. Card images are illustrations.'),
+      "L'ouverture du compte, l'émission des cartes, l'exécution des paiements et les contrôles de cartes dépendent de l'accord de la banque partenaire et des services bancaires disponibles. Aucun crédit, aucune approbation et aucun délai d'activation ne sont garantis. Les visuels de cartes sont des illustrations.",
+      'Partner bank approval and available banking capabilities determine account opening, card issuance, payment execution and card controls. No credit, approval or activation time is guaranteed. Card images are illustrations.'),
     featuresTitle: L('Toutes les fonctionnalités', 'All features'),
     diff: L('Afficher uniquement les différences', 'Show differences only'),
     feature: L('Fonctionnalité', 'Feature'),

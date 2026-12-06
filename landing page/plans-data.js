@@ -20,7 +20,7 @@
       audience: t(
         "Vous créez votre première société ou vous passez du statut de freelance à une entreprise immatriculée ? Nous vous aidons à préparer vos documents, à suivre votre dossier et à gérer vos premières factures.",
         'Starting your first company or turning freelance work into a registered business? Get help preparing documents, tracking your application and managing your first invoices.'),
-      steps: [t('Préparez vos documents', 'Prepare your documents'), t('Suivez votre immatriculation', 'Follow your registration'), t('Demandez un compte professionnel CIH', 'Apply for a CIH business account')],
+      steps: [t('Préparez vos documents', 'Prepare your documents'), t('Suivez votre immatriculation', 'Follow your registration'), t('Demandez votre compte professionnel', 'Apply for a business account')],
       compareHeading: t("De quel niveau d'accompagnement avez-vous besoin ?", 'How much support do you need?'),
       terms: t(
         "Toutes les formules Launch sont soumises à un engagement de 12 mois. Les frais administratifs officiels sont facturés à part. Les services professionnels sont assurés par des partenaires qualifiés, selon éligibilité et volume de travail. La domiciliation est incluse dans Premium là où elle est disponible.",
@@ -48,7 +48,7 @@
           [t('Domiciliation de la société', 'Business domiciliation'), [t('En option', 'Add-on'), t('En option', 'Add-on'), t('Incluse là où elle est disponible', 'Included where available')]]
         ] },
         { name: t('Compte et cartes', 'Account and cards'), rows: [
-          [t('Demande de compte professionnel CIH', 'CIH business account application'), [Y, Y, Y]],
+          [t('Demande de compte professionnel', 'Business account application'), [Y, Y, Y]],
           [t('Cartes professionnelles physiques', 'Physical business cards'), [t('1'), t('1'), t('3')]],
           [t('Cartes virtuelles', 'Virtual cards'), [t('1'), t('5'), t('15')]]
         ] },
@@ -142,8 +142,8 @@
       compareHeading: t("Combien de personnes ont besoin d'un accès ?", 'How many people need access?'),
       cue: t("Les effectifs indiqués sont des tailles d'entreprise conseillées. Les utilisateurs de la plateforme correspondent aux accès inclus.", 'Employee counts are suggested company sizes. Platform users are the seats included in each plan.'),
       prep: t(
-        "ZidStep prépare les lots de paiements fournisseurs et de paie pour approbation. Leur exécution dépend de CIH et de vos validations : aucun salaire n'est versé automatiquement.",
-        'ZidStep prepares supplier and payroll payment batches for approval. Executing them depends on CIH and on your sign-off: no salary is paid automatically.'),
+        "ZidStep prépare les lots de paiements fournisseurs et de paie pour approbation. Leur exécution dépend de la banque partenaire et de vos validations : aucun salaire n'est versé automatiquement.",
+        'ZidStep prepares supplier and payroll payment batches for approval. Executing them depends on the partner bank and on your sign-off: no salary is paid automatically.'),
       action: 'details',
       cross: { href: 'business.html', text: t("Vous avez seulement besoin de plafonds de cartes et d'approbation des paiements ?", 'Only need card limits and payment approvals?'), link: t('Découvrir Business Max', 'Explore Business Max') },
       tiers: [

@@ -4,7 +4,7 @@
 window.ZS_EN = {
   // meta + attributes
   'ZidStep · Créez, bancarisez et faites grandir votre entreprise au Maroc': 'ZidStep · Start, bank and grow your business in Morocco',
-  "Création de société, compte pro CIH, cartes, factures avec lien de paiement et trésorerie : une seule app pour les entrepreneurs marocains.": 'Company formation, a CIH business account, cards, invoices with payment links and cash flow: one app for Moroccan entrepreneurs.',
+  "Création de société, compte pro, cartes, factures avec lien de paiement et trésorerie : une seule app pour les entrepreneurs marocains.": 'Company formation, a business account, cards, invoices with payment links and cash flow: one app for Moroccan entrepreneurs.',
   'ZidStep, retour en haut': 'ZidStep, back to top',
   'Navigation principale': 'Main navigation',
   'Ouvrir le menu': 'Open menu',
@@ -25,7 +25,7 @@ window.ZS_EN = {
 
   // hero
   'Chaque étape de votre entreprise, au même endroit.': 'Every step of your business, in one place.',
-  'Créez votre société, ouvrez votre compte pro CIH, encaissez vos clients et pilotez votre trésorerie, dans une seule app pensée pour les entrepreneurs marocains.': 'Form your company, open your CIH business account, get paid by clients and manage your cash flow, in one app built for Moroccan entrepreneurs.',
+  'Créez votre société, ouvrez votre compte pro, encaissez vos clients et pilotez votre trésorerie, dans une seule app pensée pour les entrepreneurs marocains.': 'Form your company, open your business account, get paid by clients and manage your cash flow, in one app built for Moroccan entrepreneurs.',
   'Créer mon entreprise': 'Start my company',
   "J'ai déjà une entreprise": 'I already have a business',
 
@@ -61,12 +61,11 @@ window.ZS_EN = {
   'Bonjour, Salma': 'Hello, Salma',
   'Jeudi 4 décembre': 'Thursday, December 4',
   'Rechercher une facture, un client…': 'Search an invoice, a client…',
-  'Solde disponible · CIH Bank': 'Available balance · CIH Bank',
   '+25 000,00 MAD': '+25,000.00 MAD',
   'encaissés cette semaine': 'received this week',
   'Création de la SARL': 'SARL formation',
   'Étape 4 sur 5': 'Step 4 of 5',
-  'Capital déposé chez CIH': 'Capital deposited at CIH',
+  'Capital déposé à la banque': 'Capital deposited at the bank',
   'Jour 3': 'Day 3',
   'Immatriculation au CRI': 'CRI registration',
   'En cours': 'In progress',
@@ -88,7 +87,7 @@ window.ZS_EN = {
   '7 500,00': '7,500.00',
   '12 000,00': '12,000.00',
   'Paiement reçu': 'Payment received',
-  'Écrans de démonstration. Les opérations bancaires sont simulées dans le bac à sable CIH.': 'Demo screens. Banking operations are simulated in the CIH sandbox.',
+  'Écrans de démonstration. Les opérations bancaires sont simulées.': 'Demo screens. Banking operations are simulated.',
 
   // audience + statement
   'Pensé pour': 'Built for',
@@ -157,7 +156,7 @@ window.ZS_EN = {
   'Pour les équipes prêtes à grandir.': 'For teams ready to scale.',
   "Cartes d'équipe et droits": 'Team cards & permissions',
   'Création de société guidée': 'Guided company formation',
-  'Compte professionnel CIH': 'CIH business account',
+  'Compte professionnel': 'Business account',
   "Suivi de l'immatriculation": 'Registration tracking',
   'Accompagnement administratif': 'Administrative support',
   "Plus d'avantages": 'More advantages',
@@ -211,24 +210,7 @@ window.ZS_EN = {
   'Compte pro': 'Business account',
 
   // starting points
-  'Votre point de départ, votre parcours.': 'Your starting point, your journey.',
-  "Une idée, une société déjà immatriculée ou une équipe qui grandit : le parcours s'adapte à votre point de départ.": 'An idea, a registered company or a growing team: the journey adapts to where you start.',
-  'Disponible': 'Available',
-  'Déjà pris': 'Taken',
-  'Réserver le nom': 'Reserve the name',
-  'Vous créez votre entreprise': 'You are starting your business',
-  'Nom, statuts, capital chez CIH et immatriculation, suivis dans un seul dossier. Votre compte pro naît le même jour que la société.': 'Name, articles of association, capital at CIH and registration, tracked in one application. Your business account is born the same day as the company.',
-  'Offre Launch': 'Launch plan',
-  'Registre de commerce': 'Trade register',
-  'Vérification bancaire pré-remplie': 'Bank verification pre-filled',
-  'Vous avez déjà une entreprise': 'You already have a business',
-  'Votre ICE et votre RC suffisent pour ouvrir le compte pro, envoyer des factures avec lien de paiement et payer par carte.': 'Your ICE and RC are enough to open the business account, send invoices with payment links and pay by card.',
-  'Offre Business': 'Business plan',
   'Prévision à 90 jours': '90-day forecast',
-  '123 950 MAD': '123,950 MAD',
-  'Vous voulez la faire grandir': 'You want to grow it',
-  "Budgets par équipe, approbations à plusieurs niveaux et prévisions de trésorerie jusqu'à 12 mois, calculées sur vos vraies données.": 'Team budgets, multi-level approvals and cash flow forecasts up to 12 months, calculated from your real data.',
-  'Offre Enterprise': 'Enterprise plan',
 
   // faq
   'Des réponses pour décider sereinement.': 'Answers to help you decide with confidence.',
@@ -240,7 +222,7 @@ window.ZS_EN = {
   "J'ai déjà une société. Puis-je ouvrir uniquement un compte pro ?": 'I already have a company. Can I open just a business account?',
   "Oui. Choisissez « J'ai déjà une entreprise » : votre ICE et votre RC suffisent pour lancer la vérification.": 'Yes. Choose “I already have a business”: your ICE and RC are enough to start verification.',
   'Qui détient mon argent ?': 'Who holds my money?',
-  "CIH Bank. ZidStep est l'application ; votre banque reste votre banque.": 'CIH Bank. ZidStep is the app; your bank stays your bank.',
+  "Une banque partenaire agréée. ZidStep est l'application ; votre banque reste votre banque.": 'A licensed partner bank. ZidStep is the app; your bank stays your bank.',
   'Et si je suis auto-entrepreneur ?': 'What if I am self-employed (auto-entrepreneur)?',
   "L'offre Business fonctionne aussi pour les auto-entrepreneurs : facturation, encaissements et suivi de trésorerie.": 'The Business plan works for auto-entrepreneurs too: invoicing, collections and cash flow tracking.',
 
@@ -251,13 +233,13 @@ window.ZS_EN = {
   'Aide': 'Help',
   'Ressources': 'Resources',
   "Démo de l'application": 'App demo',
-  'Projet présenté au CIH Bank University Hackathon Tour 2026. Services bancaires simulés dans le bac à sable CIH.': 'Project presented at the CIH Bank University Hackathon Tour 2026. Banking services simulated in the CIH sandbox.',
+  'Projet présenté au University Hackathon Tour 2026. Services bancaires simulés.': 'Project presented at the University Hackathon Tour 2026. Banking services are simulated.',
 
   // intelligent banking
   'La banque qui voit plus loin.': 'Banking that thinks ahead.',
   'De votre premier encaissement à votre prochain investissement, ZidStep réunit votre banque, vos dépenses et vos analyses financières pour vous aider à mieux décider, chaque jour.': 'From your first payment to your next investment, ZidStep brings your banking, spending and financial insights together, so you can make smarter decisions every day.',
   'Découvrir la banque intelligente': 'Explore intelligent banking',
-  'Compte pro · CIH Bank': 'Business account · CIH Bank',
+  'Compte pro · MAD': 'Business account · MAD',
   "+8 000,00 MAD aujourd'hui": '+8,000.00 MAD today',
   'INV-1050 · payée': 'INV-1050 · paid',
   '+8 000,00': '+8,000.00',
@@ -287,7 +269,7 @@ window.ZS_EN = {
   'Envoyez des virements, programmez vos paiements récurrents et gardez la trace de chaque opération.': 'Send transfers, schedule recurring payments and keep a record of every transaction.',
   '04 · Anticiper': '04 · Anticipate',
   'Données illustratives': 'Illustrative data',
-  'Écrans de démonstration. Montants simulés dans le sandbox CIH.': 'Demo screens. Amounts simulated in the CIH sandbox.',
+  'Écrans de démonstration. Montants simulés.': 'Demo screens. Amounts are simulated.',
   '01 · Recevoir': '01 · Receive',
   'Encaissez sans effort.': 'Get paid effortlessly.',
   'Transformez chaque facture en paiement avec un simple lien.': 'Turn invoices into payments with a single link.',
