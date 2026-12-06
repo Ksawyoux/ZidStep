@@ -78,7 +78,7 @@
      q (0..1) is progress through the pinned hero. 0-0.2 the copy lifts away, 0.15-0.75 the atmosphere
      scales toward the viewer, 0.55-0.9 the blue of scene 01 fills the frame. The era
      section sits underneath (pulled up by one viewport) and is held hidden until it lines up exactly. */
-  const hero = $('#hero'), heroPin = $('.hero-pin', hero), heroBlue = $('.hero-blue', hero);
+  const hero = $('#hero'), heroPin = $('.hero-pin', hero), heroBlue = $('.hero-blue', hero), heroCard = $('#heroCard');
   const small = window.matchMedia('(max-width: 680px)');
   const smooth = (x) => x * x * (3 - 2 * x);
   let heroQueued = false;
@@ -90,6 +90,9 @@
     hero.style.setProperty('--q', q.toFixed(4));
     hero.style.setProperty('--k', smooth(Math.min(1, Math.max(0, (q - 0.15) / 0.6))).toFixed(4));
     heroBlue.style.opacity = smooth(Math.min(1, Math.max(0, (q - 0.55) / 0.35))).toFixed(3);
+    // the card stands up while the copy lifts away, then dissolves into the blue of scene 01
+    heroCard.style.setProperty('--c', smooth(Math.min(1, q / 0.42)).toFixed(4));
+    heroCard.style.setProperty('--fade', smooth(Math.min(1, Math.max(0, (q - 0.5) / 0.22))).toFixed(4));
     const held = !still && r.bottom > vh + 1;
     if (era.classList.contains('held') !== held) {
       era.classList.toggle('held', held);
@@ -99,10 +102,19 @@
   window.addEventListener('scroll', () => { if (!heroQueued) { heroQueued = true; requestAnimationFrame(heroFrame); } }, { passive: true });
   window.addEventListener('resize', heroFrame);
   small.addEventListener('change', heroFrame);
+  // the card leans toward the pointer; only where hovering exists and motion is welcome
+  if (!reduced && window.matchMedia('(hover: hover)').matches) {
+    heroPin.addEventListener('pointermove', (e) => {
+      const r = heroPin.getBoundingClientRect();
+      heroCard.style.setProperty('--px', ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3));
+      heroCard.style.setProperty('--py', ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3));
+    });
+    heroPin.addEventListener('pointerleave', () => { heroCard.style.setProperty('--px', 0); heroCard.style.setProperty('--py', 0); });
+  }
 
   /* ---------- intelligent banking ----------
      One progress value p (0..1) over the pinned scroll. Up to 0.66 it walks through four full-screen
-     scenes; from 0.68 the backdrop shrinks into the Copilot card while the other cards and the
+     scenes; from 0.68 the backdrop shrinks into the last card while the other cards and the
      heading arrive. The backdrop always carries the art of the card it lands on, so nothing jumps. */
   const era = $('#era');
   const eraPin = $('.era-pin', era), eraBg = $('.era-bg', era), eraScenes = $('.era-scenes', era);
@@ -405,12 +417,18 @@
       ['Enterprise Corporate', [L('Au-delà de 75 salariés', '75+ employees'), L('Utilisateurs, cartes et approbations sur mesure', 'Custom users, cards and approvals'), L('Prévision à 365 jours', '365-day forecast'), L('Accès API avancé', 'Advanced API access'), L('Niveaux de service contractuels', 'Contractual service levels')]]
     ]
   });
-  const tiers = $('#tiers'), trackBtns = $$('.offer-more');
+  const tiers = $('#tiers'), trackBtns = $$('.offer-more'), tiersCta = $('#tiersCta');
+  tiersCta.addEventListener('click', (e) => { if (!CTA_TARGETS[tiersCta.dataset.target]) { e.preventDefault(); toast(t('soon')); } });
   let openTrack = null;
   function renderTiers() {
     if (!openTrack) return;
     const name = openTrack[0].toUpperCase() + openTrack.slice(1);
     $('#tiersTitle').textContent = L(`Les formules ${name}`, `${name} plans`);
+    // the track's one action lives here, next to the formulas, instead of on every card
+    const [cta, label] = { launch: ['create', L('Créer ma société', 'Start my company')], business: ['existing', L('Ouvrir un compte', 'Open an account')], enterprise: ['enterprise', L('Nous contacter', 'Contact us')] }[openTrack];
+    tiersCta.dataset.target = cta;
+    tiersCta.href = CTA_TARGETS[cta] || '#';
+    $('span', tiersCta).textContent = label;
     $('#tiersGrid').innerHTML = TIERS()[openTrack].map(([n, f]) =>
       `<div class="tier"><h4>${esc(n)}</h4><ul>${f.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
   }

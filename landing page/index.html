@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@800&text=ZidStep&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&display=swap">
-<link rel="stylesheet" href="styles.css?v=30">
+<link rel="stylesheet" href="styles.css?v=39">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -49,6 +49,10 @@
     <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></symbol>
     <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.5"/><path d="M3 20c.6-3.4 3-5 6-5s5.4 1.6 6 5"/><path d="M16 5.5a3.5 3.5 0 0 1 0 7M18 15c1.6.6 2.7 2.2 3 5"/></symbol>
     <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="m7 15 4-4 3 3 5-6"/></symbol>
+    <symbol id="i-trend-up" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+    <symbol id="i-trend-down" viewBox="0 0 24 24"><path d="m3 7 6 6 4-4 8 8"/><path d="M15 17h6v-6"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12h14M13 6l6 6-6 6"/></symbol>
     <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></symbol>
     <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
@@ -71,7 +75,7 @@
           <a href="#outils">Cartes et dépenses</a>
           <a href="#outils">Facturation et paiements</a>
           <a href="#era">Comptabilité et TVA</a>
-          <a href="#era">Copilot IA</a>
+          <a href="#outils">Copilot IA</a>
         </div>
       </div>
       <div class="dd">
@@ -101,8 +105,8 @@
     <nav class="mobile-nav" id="mobileNav" aria-label="Menu">
       <p class="mn-h">Produit</p>
       <a href="#parcours">Création d'entreprise</a>
-      <a href="#outils">Compte, cartes et facturation</a>
-      <a href="#era">Copilot IA</a>
+      <a href="#era">Compte, cartes et virements</a>
+      <a href="#outils">Facturation, budgets et Copilot IA</a>
       <p class="mn-h">Solutions</p>
       <a href="#profils">Pour qui</a>
       <a href="#offres">Tarifs</a>
@@ -125,6 +129,14 @@
           <a class="btn btn-white" href="#" data-cta="create"><span>Commencer</span><svg class="i"><use href="#i-arrow"/></svg></a>
           <a class="btn btn-veil" href="../index.html"><span>Découvrir la démo</span><svg class="i"><use href="#i-up"/></svg></a>
         </div>
+      </div>
+      <!-- The ZidStep card lies in the light below the copy; scrolling stands it up and brings it to the viewer -->
+      <div class="hero-card" id="heroCard" aria-hidden="true">
+        <i class="hc-shadow"></i>
+        <div class="hc-body"><div class="hc-float"><div class="hc-tilt">
+          <img src="assets/zidstep-card.png" alt="" width="880" height="555" fetchpriority="high" decoding="async">
+          <i class="hc-sheen"></i>
+        </div></div></div>
       </div>
       <div class="wrap hero-foot">
         <p class="hero-note">Écrans de démonstration. Les opérations bancaires sont simulées dans le bac à sable CIH.</p>
@@ -171,6 +183,20 @@
           <h3>Cartes</h3><p>Maîtriser les dépenses</p>
         </article>
         <article class="era-item">
+          <div class="era-card art-indigo">
+            <div class="era-ui ui-tx">
+              <span class="u-lbl">Virement vers Atlas Design</span>
+              <b class="u-big" data-money="12000"></b>
+              <span class="u-delta">Virement envoyé</span>
+              <div class="u-stack">
+                <div class="u-tx"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg></span><span><b>Atlas Design</b><small>Aujourd'hui</small></span><em>−12 000,00</em></div>
+                <div class="u-tx"><span class="ico mute"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg></span><span><b>Maroc Telecom</b><small>Programmé · mensuel</small></span><em>−420,00</em></div>
+              </div>
+            </div>
+          </div>
+          <h3>Virements</h3><p>Payer en toute simplicité</p>
+        </article>
+        <article class="era-item">
           <div class="era-card art-night">
             <div class="era-ui ui-flow">
               <span class="u-lbl">Prévision à 90 jours</span>
@@ -187,29 +213,15 @@
           </div>
           <h3>Trésorerie</h3><p>Anticiper</p>
         </article>
-        <article class="era-item">
-          <div class="era-card art-indigo">
-            <div class="era-ui ui-ai">
-              <span class="u-lbl">ZidStep Copilot</span>
-              <p class="u-q">Puis-je me permettre d'embaucher un salarié de plus ?</p>
-              <div class="u-reply">
-                <p class="u-typing" aria-hidden="true"><i></i><i></i><i></i></p>
-                <p class="u-a">D'après votre trésorerie actuelle, un salaire mensuel de 6 000 MAD vous laisserait environ 42 000 MAD disponibles dans trois mois.</p>
-              </div>
-              <small class="u-note">Données illustratives</small>
-            </div>
-          </div>
-          <h3>Copilot</h3><p>Prendre les bonnes décisions</p>
-        </article>
       </div>
       <p class="era-note wrap">Écrans de démonstration. Montants simulés dans le sandbox CIH.</p>
 
-      <div class="era-bg" aria-hidden="true"><i class="art-sky on"></i><i class="art-dawn"></i><i class="art-night"></i><i class="art-indigo"></i></div>
+      <div class="era-bg" aria-hidden="true"><i class="art-sky on"></i><i class="art-dawn"></i><i class="art-indigo"></i><i class="art-night"></i></div>
       <div class="era-scenes">
         <div class="era-scene on"><span class="era-step">01 · Recevoir</span><h3>Encaissez sans effort.</h3><p>Transformez chaque facture en paiement avec un simple lien.</p></div>
         <div class="era-scene"><span class="era-step">02 · Maîtriser</span><h3>Chaque dépense, sous contrôle.</h3><p>Créez des cartes virtuelles, fixez des plafonds et suivez les dépenses de votre équipe en temps réel.</p></div>
-        <div class="era-scene"><span class="era-step">03 · Anticiper</span><h3>La trésorerie de demain, dès aujourd'hui.</h3><p>Anticipez vos dépenses à venir, vos échéances fiscales et les risques de tension de trésorerie.</p></div>
-        <div class="era-scene"><span class="era-step">04 · Décider</span><h3>Voici ZidStep Copilot.</h3><p>Votre assistant financier, toujours un pas d'avance.</p></div>
+        <div class="era-scene"><span class="era-step">03 · Transférer</span><h3>Payez qui vous voulez, quand vous voulez.</h3><p>Envoyez des virements, programmez vos paiements récurrents et gardez la trace de chaque opération.</p></div>
+        <div class="era-scene"><span class="era-step">04 · Anticiper</span><h3>La trésorerie de demain, dès aujourd'hui.</h3><p>Anticipez vos dépenses à venir, vos échéances fiscales et les risques de tension de trésorerie.</p></div>
         <div class="era-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
         <div class="era-device" aria-hidden="true"></div>
       </div>
@@ -266,94 +278,93 @@
     </div>
   </section>
 
-  <!-- Features: alternating rows -->
+  <!-- Features, part two: business management. Part one (the era scenes) is the banking; this is running the company. -->
   <section class="sec sec-tight" id="outils" aria-labelledby="h-tools">
     <div class="wrap">
       <div class="sec-head center rv">
-        <h2 id="h-tools">Votre entreprise, synchronisée.</h2>
-        <p class="lede">De votre première facture à votre prochaine décision financière, toute votre entreprise fonctionne ensemble dans ZidStep.</p>
+        <h2 id="h-tools">Plus qu'un compte professionnel.</h2>
+        <p class="lede">Tout ce dont vous avez besoin pour gérer votre entreprise, de votre première facture à votre prochain recrutement.</p>
       </div>
 
       <!-- Four panels, each with its own art direction. JS arms them and plays one moment per panel:
-           on scroll into view (once) and again on hover. -->
+           on scroll into view (once) and again on hover. Figures are illustrative demo data. -->
       <div class="bento" id="bento">
         <article class="bp bp-7 t-ice">
           <div class="bp-copy">
-            <h3>Encaissez plus vite.</h3>
-            <p>Créez des factures professionnelles, partagez un lien de paiement et suivez chaque règlement automatiquement.</p>
+            <h3>Gérez vos factures.</h3>
+            <p>Créez des factures professionnelles, suivez les paiements en attente et envoyez des relances automatiques à vos clients.</p>
           </div>
-          <a class="bp-go" href="../index.html" aria-label="Ouvrir dans la démo"><svg class="i"><use href="#i-up"/></svg></a>
+          <a class="bp-go" href="../index.html#invoices" aria-label="Ouvrir dans la démo"><svg class="i"><use href="#i-up"/></svg></a>
           <div class="bp-art" aria-hidden="true">
-            <div class="b-inv">
-              <div class="b-inv-h"><span><b>Facture</b> <span class="num">INV-1050</span></span>
-                <span class="b-st"><span class="chip blue s1">Envoyée</span><span class="chip green s2">Payée</span></span></div>
-              <div class="b-inv-to"><small>Client</small><b>Kenza Design Studio</b></div>
-              <div class="b-inv-l"><span>Identité visuelle</span><span class="num" data-money="8000">8 000,00 MAD</span></div>
-              <div class="b-inv-l total"><span>Total</span><span class="num" data-money="8000">8 000,00 MAD</span></div>
-              <div class="linkbar"><svg class="i"><use href="#i-link"/></svg><span>pay.zidstep.ma/inv-1050</span></div>
+            <div class="b-panel b-invs">
+              <div class="b-invs-h"><span>Reste à encaisser</span><b class="num" data-money="15600">15 600,00 MAD</b></div>
+              <div class="b-invs-r"><span><b>Kenza Design Studio</b><small><span class="num">INV-1050</span> · <span class="num" data-money="8000">8 000,00 MAD</span></small></span><span class="chip green">Payée</span></div>
+              <div class="b-invs-r"><span><b>Atlas Média</b><small><span class="num">INV-1049</span> · <span class="num" data-money="4200">4 200,00 MAD</span></small></span><span class="chip blue">En attente</span></div>
+              <div class="b-invs-r late"><span><b>Riad Nour</b><small><span class="num">INV-1048</span> · <span class="num" data-money="11400">11 400,00 MAD</span></small></span><span class="chip orange">En retard</span></div>
             </div>
-            <div class="b-toast"><span class="ok"><svg class="i"><use href="#i-check"/></svg></span><span><b>Paiement reçu</b><small><span class="num">+</span><span class="num" data-money="8000">8 000,00 MAD</span> · Kenza Design Studio</small></span></div>
+            <div class="b-toast"><span class="ok bell"><svg class="i"><use href="#i-bell"/></svg></span><span><b>Relance envoyée</b><small>INV-1048 · Riad Nour</small></span></div>
           </div>
         </article>
 
         <article class="bp bp-5 t-navy">
           <div class="bp-copy">
-            <h3>Une carte pour chaque besoin.</h3>
-            <p>Émettez des cartes physiques et virtuelles, fixez des plafonds et gelez une carte en un instant.</p>
+            <h3>Chaque dirham compte.</h3>
+            <p>Fixez des budgets mensuels, répartissez vos dépenses par catégorie et gardez une longueur d'avance sur les imprévus.</p>
           </div>
           <a class="bp-go" href="../index.html" aria-label="Ouvrir dans la démo"><svg class="i"><use href="#i-up"/></svg></a>
           <div class="bp-art" aria-hidden="true">
-            <div class="b-cards">
-              <div class="pcard back"><span class="brand">Zid<em>Step</em></span><span class="tag">Virtuelle</span><span class="pan num">•••• 7710</span></div>
-              <div class="pcard front">
-                <svg class="swoosh" viewBox="0 0 200 120"><path d="M10 110 C 70 104, 130 80, 176 34" fill="none" stroke="#F07433" stroke-width="7" stroke-linecap="round"/></svg>
-                <span class="brand">Zid<em>Step</em></span><i class="chipc"></i><span class="pan num">•••• 4821</span>
-              </div>
+            <div class="b-bud">
+              <div class="b-bud-h"><span>Budget de décembre</span><span><b class="num" data-money="31200">31 200,00 MAD</b> / <span class="num" data-money="40000">40 000,00 MAD</span></span></div>
+              <div class="b-alloc"><i class="c1" style="--w:50%"></i><i class="c2" style="--w:15%"></i><i class="c3" style="--w:25%"></i><i class="c4" style="--w:10%"></i></div>
+              <ul class="b-cats">
+                <li><span><i class="c1"></i>Salaires</span><span class="num">90 %</span><b class="b-bar"><i style="--p:.9"></i></b></li>
+                <li class="hot"><span><i class="c2"></i>Marketing</span><span class="num">87 %</span><b class="b-bar"><i style="--p:.87"></i></b></li>
+                <li><span><i class="c3"></i>Opérations</span><span class="num">61 %</span><b class="b-bar"><i style="--p:.61"></i></b></li>
+                <li><span><i class="c4"></i>Abonnements</span><span class="num">48 %</span><b class="b-bar"><i style="--p:.48"></i></b></li>
+              </ul>
+              <div class="b-alert"><svg class="i"><use href="#i-bell"/></svg>Marketing : 87 % du budget utilisé</div>
             </div>
-            <div class="b-limit"><div class="b-limit-h"><span>Plafond mensuel</span><span><b class="num" data-money="12400">12 400,00 MAD</b> / <span class="num" data-money="20000">20 000,00 MAD</span></span></div><div class="b-bar"><i></i></div></div>
           </div>
         </article>
 
         <article class="bp bp-5 t-ivory">
           <div class="bp-copy">
-            <h3>Votre équipe. Vos règles.</h3>
-            <p>Déléguez les dépenses, définissez les droits et approuvez les paiements importants où que vous soyez.</p>
+            <h3>Payez votre équipe à temps.</h3>
+            <p>Gérez les paiements de vos salariés, vérifiez les virements de salaire et approuvez plusieurs paiements en une fois.</p>
           </div>
-          <a class="bp-go" href="../index.html" aria-label="Ouvrir dans la démo"><svg class="i"><use href="#i-up"/></svg></a>
+          <a class="bp-go" href="../index.html#team" aria-label="Ouvrir dans la démo"><svg class="i"><use href="#i-up"/></svg></a>
           <div class="bp-art" aria-hidden="true">
-            <div class="b-stack">
-              <div class="b-req r3"><span class="av">YB</span><div><b>Yassine · Déplacement</b><span class="num" data-money="2300">2 300,00 MAD</span></div></div>
-              <div class="b-req r2"><span class="av">SA</span><div><b>Salma · Abonnement logiciel</b><span class="num" data-money="1200">1 200,00 MAD</span></div></div>
-              <div class="b-req r1">
-                <div class="b-req-top"><span class="av">OC</span><div><b>Omar demande un virement</b><span class="num">18 400,00 MAD · Imprimerie Al Massira</span></div></div>
-                <div class="b-req-st"><span class="chip s1">En attente</span><span class="chip green s2"><svg class="i"><use href="#i-check"/></svg>Approuvé</span></div>
-              </div>
+            <div class="b-panel b-pay">
+              <div class="b-pay-h"><span><b>Salaires de décembre</b><small>Prévus le 28 déc.</small></span><span class="avs"><span class="av">YB</span><span class="av">SA</span><span class="av">OC</span></span></div>
+              <div class="b-pay-r"><span>Yassine Berrada</span><span class="num" data-money="7500">7 500,00 MAD</span></div>
+              <div class="b-pay-r"><span>Salma Alaoui</span><span class="num" data-money="9200">9 200,00 MAD</span></div>
+              <div class="b-pay-r"><span>Omar Chraibi</span><span class="num" data-money="6800">6 800,00 MAD</span></div>
+              <div class="b-pay-f"><span>Total <b class="num" data-money="23500">23 500,00 MAD</b></span>
+                <span class="b-req-st"><span class="chip ink s1">Approuver 3 paiements</span><span class="chip green s2"><svg class="i"><use href="#i-check"/></svg>Approuvés</span></span></div>
             </div>
           </div>
         </article>
 
         <article class="bp bp-7 t-cobalt">
           <div class="bp-copy">
-            <h3>Voici ZidStep Copilot.</h3>
-            <p>Posez vos questions sur vos finances et obtenez des réponses fondées sur l'activité de votre entreprise.</p>
+            <h3>Grandissez avec l'IA.</h3>
+            <p>Transformez l'activité de votre entreprise en recommandations concrètes. Repérez les opportunités, réduisez les dépenses inutiles et décidez en connaissance de cause.</p>
           </div>
-          <a class="bp-go" href="../index.html" aria-label="Ouvrir dans la démo"><svg class="i"><use href="#i-up"/></svg></a>
+          <a class="bp-go" href="../index.html#copilot" aria-label="Ouvrir dans la démo"><svg class="i"><use href="#i-up"/></svg></a>
           <div class="bp-art" aria-hidden="true">
-            <div class="b-ai">
-              <div class="b-chat">
-                <span class="q">Puis-je recruter le mois prochain ?</span>
-                <div class="slot"><span class="typing"><i></i><i></i><i></i></span>
-                <span class="a">Oui. Avec un salaire de <b class="num" data-money="6000">6 000,00 MAD</b>, votre trésorerie reste au-dessus de <b class="num" data-money="40000">40 000,00 MAD</b> sur les 3 prochains mois.</span></div>
-              </div>
-              <div class="b-chart">
-                <div class="b-chart-h"><span>Trésorerie · 90 jours</span><span class="b-key"><i class="k1"></i>Avec recrutement <i class="k2"></i>Sans</span></div>
-                <svg viewBox="0 0 300 120" preserveAspectRatio="none">
-                  <path class="base" d="M0 46 C40 40 70 44 100 36 C140 26 170 34 200 28 C240 20 270 24 300 18" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="2" stroke-dasharray="4 5"/>
-                  <path class="hire" pathLength="1" d="M0 46 C40 46 70 58 100 60 C140 64 170 70 200 72 C240 76 270 80 300 82" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
-                  <line x1="0" y1="96" x2="300" y2="96" stroke="rgba(255,255,255,.3)" stroke-dasharray="2 4"/>
-                </svg>
-                <div class="b-chart-f"><span>Seuil <span class="num" data-money="40000">40 000,00 MAD</span></span><span>Réponse simulée</span></div>
-              </div>
+            <div class="b-ins">
+              <div class="b-ins-h"><b>ZidStep Insights</b><span>Données illustratives</span></div>
+              <ul>
+                <li><span class="ic up"><svg class="i"><use href="#i-trend-up"/></svg></span>Votre chiffre d'affaires a augmenté de 18 % ce mois-ci.</li>
+                <li><span class="ic"><svg class="i"><use href="#i-trend-down"/></svg></span><span>Vos abonnements pourraient baisser de <b class="num" data-money="1200">1 200,00 MAD</b>.</span></li>
+                <li><span class="ic"><svg class="i"><use href="#i-bolt"/></svg></span>Trois clients représentent 64 % de votre chiffre d'affaires.</li>
+              </ul>
+              <span class="b-ins-f">Voir les recommandations<svg class="i"><use href="#i-arrow"/></svg></span>
+            </div>
+            <div class="b-rev">
+              <div class="b-rev-h"><span>Chiffre d'affaires · décembre</span><b class="num" data-money="48200">48 200,00 MAD</b>
+                <span class="b-rev-d"><svg class="i"><use href="#i-trend-up"/></svg>+18 % vs novembre</span></div>
+              <div class="b-rev-bars"><div class="rb"><i style="--h:0.55"></i><span>Juil.</span></div><div class="rb"><i style="--h:0.65"></i><span>Août</span></div><div class="rb"><i style="--h:0.61"></i><span>Sept.</span></div><div class="rb"><i style="--h:0.74"></i><span>Oct.</span></div><div class="rb"><i style="--h:0.82"></i><span>Nov.</span></div><div class="rb now"><i style="--h:0.96"></i><span>Déc.</span></div></div>
             </div>
           </div>
         </article>
@@ -363,11 +374,11 @@
         <h3>Et ce n'est pas tout.</h3>
         <ul class="more-grid">
           <li><svg class="i"><use href="#i-doc"/></svg>Comptabilité et TVA</li>
-          <li><svg class="i"><use href="#i-bank"/></svg>Paiements fournisseurs</li>
-          <li><svg class="i"><use href="#i-chart"/></svg>Prévisions de trésorerie</li>
-          <li><svg class="i"><use href="#i-card"/></svg>Suivi des dépenses</li>
+          <li><svg class="i"><use href="#i-cal"/></svg>Échéances fiscales et administratives</li>
+          <li><svg class="i"><use href="#i-bank"/></svg>Fournisseurs et paiements groupés</li>
+          <li><svg class="i"><use href="#i-chart"/></svg>Catégorisation des dépenses</li>
           <li><svg class="i"><use href="#i-receipt"/></svg>Reçus et justificatifs</li>
-          <li><svg class="i"><use href="#i-bell"/></svg>Relances de paiement</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Suivi de création de société</li>
         </ul>
         <a class="btn btn-cobalt more-cta" href="../index.html"><span>Explorer toutes les fonctionnalités</span><svg class="i"><use href="#i-arrow"/></svg></a>
       </div>
@@ -408,64 +419,49 @@
   <section class="band plans" id="offres" aria-labelledby="h-offers">
     <div class="wrap">
       <div class="sec-head center rv">
-        <h2 id="h-offers"><span>Conçu pour chaque étape.</span> <span class="mute">Prêt pour la suite.</span></h2>
-        <p class="lede">De l'immatriculation de votre société à la gestion d'une équipe qui grandit. Trouvez l'offre qui correspond à votre entreprise.</p>
+        <h2 id="h-offers"><span>Où que vous en soyez.</span> <span class="mute">Quoi qu'il arrive ensuite.</span></h2>
+        <p class="lede">Choisissez la solution adaptée à votre entreprise aujourd'hui, avec de la marge pour grandir demain.</p>
       </div>
       <div class="offers">
         <article class="offer o-sky rv">
-          <div class="offer-art" aria-hidden="true"><div class="oa-doc"><span class="oa-k">Registre du commerce</span><b>Atlas Studio SARL</b><span class="oa-l"></span><span class="oa-l s"></span><span class="oa-st"><svg class="i"><use href="#i-check"/></svg>Immatriculée</span></div></div>
-          <p class="offer-aud">Futurs fondateurs</p>
+          <div class="offer-art oa-one oa-first" aria-hidden="true"><img src="assets/zidstep-card.png" alt="" width="880" height="555" loading="lazy" decoding="async"></div>
           <h3>Launch</h3>
-          <p class="offer-h">Transformez votre idée en entreprise.</p>
-          <p class="offer-d">Tout ce qu'il faut pour lancer officiellement votre activité au Maroc.</p>
+          <p class="offer-d">Pour les entrepreneurs qui se lancent.</p>
           <ul>
             <li><svg class="i"><use href="#i-check"/></svg>Création de société guidée</li>
             <li><svg class="i"><use href="#i-check"/></svg>Compte professionnel CIH</li>
             <li><svg class="i"><use href="#i-check"/></svg>Suivi de l'immatriculation</li>
             <li><svg class="i"><use href="#i-check"/></svg>Accompagnement administratif</li>
           </ul>
-          <div class="offer-act">
-            <a class="btn btn-white" href="#" data-cta="create"><span>Créer ma société</span><svg class="i"><use href="#i-arrow"/></svg></a>
-            <button class="offer-more" type="button" data-track="launch" aria-expanded="false" aria-controls="tiers"><span>Explorer Launch</span><svg class="i"><use href="#i-chev"/></svg></button>
-          </div>
+          <button class="offer-more" type="button" data-track="launch" aria-expanded="false" aria-controls="tiers"><span>Explorer Launch</span><svg class="i"><use href="#i-arrow"/></svg></button>
         </article>
         <article class="offer o-cobalt rv">
-          <div class="offer-art" aria-hidden="true"><div class="oa-card"><span class="brand">Zid<em>Step</em></span><span class="oa-v">Virtuelle</span><span class="pan num">•••• 4821</span></div></div>
-          <p class="offer-aud">Entreprises existantes</p>
+          <div class="offer-art oa-one" aria-hidden="true"><img src="assets/zidstep-card.png" alt="" width="880" height="555" loading="lazy" decoding="async"></div>
           <h3>Business</h3>
-          <p class="offer-h">Gérez votre entreprise en toute confiance.</p>
-          <p class="offer-d">Réunissez banque, facturation et gestion financière.</p>
+          <p class="offer-d">Pour les entreprises déjà en activité.</p>
           <ul>
             <li><svg class="i"><use href="#i-check"/></svg>Compte pro et cartes</li>
-            <li><svg class="i"><use href="#i-check"/></svg>Factures et liens de paiement</li>
+            <li><svg class="i"><use href="#i-check"/></svg>Facturation et paiements</li>
             <li><svg class="i"><use href="#i-check"/></svg>Prévisions de trésorerie</li>
-            <li><svg class="i"><use href="#i-check"/></svg>Outils de comptabilité et de TVA</li>
+            <li><svg class="i"><use href="#i-check"/></svg>Comptabilité et TVA</li>
           </ul>
-          <div class="offer-act">
-            <a class="btn btn-white" href="#" data-cta="existing"><span>Ouvrir un compte</span><svg class="i"><use href="#i-arrow"/></svg></a>
-            <button class="offer-more" type="button" data-track="business" aria-expanded="false" aria-controls="tiers"><span>Explorer Business</span><svg class="i"><use href="#i-chev"/></svg></button>
-          </div>
+          <button class="offer-more" type="button" data-track="business" aria-expanded="false" aria-controls="tiers"><span>Explorer Business</span><svg class="i"><use href="#i-arrow"/></svg></button>
         </article>
         <article class="offer o-indigo rv">
-          <div class="offer-art" aria-hidden="true"><div class="oa-dash"><span class="oa-k">Budgets · ce mois</span><div class="oa-row"><span>Marketing</span><i style="--w:.72"></i></div><div class="oa-row"><span>Opérations</span><i style="--w:.48"></i></div><div class="oa-row"><span>Ventes</span><i style="--w:.86"></i></div></div></div>
-          <p class="offer-aud">Équipes en croissance</p>
+          <div class="offer-art oa-fan" aria-hidden="true"><img class="f3" src="assets/zidstep-card.png" alt="" width="880" height="555" loading="lazy" decoding="async"><img class="f2" src="assets/zidstep-card.png" alt="" width="880" height="555" loading="lazy" decoding="async"><img class="f1" src="assets/zidstep-card.png" alt="" width="880" height="555" loading="lazy" decoding="async"></div>
           <h3>Enterprise</h3>
-          <p class="offer-h">Grandissez sans perdre le contrôle.</p>
-          <p class="offer-d">Donnez de la souplesse financière à votre équipe tout en gardant la main.</p>
+          <p class="offer-d">Pour les équipes prêtes à grandir.</p>
           <ul>
-            <li><svg class="i"><use href="#i-check"/></svg>Cartes d'équipe et plafonds</li>
+            <li><svg class="i"><use href="#i-check"/></svg>Cartes d'équipe et droits</li>
             <li><svg class="i"><use href="#i-check"/></svg>Approbations à plusieurs niveaux</li>
             <li><svg class="i"><use href="#i-check"/></svg>Budgets par département</li>
             <li><svg class="i"><use href="#i-check"/></svg>Paiements groupés</li>
           </ul>
-          <div class="offer-act">
-            <a class="btn btn-white" href="#" data-cta="enterprise"><span>Nous contacter</span><svg class="i"><use href="#i-arrow"/></svg></a>
-            <button class="offer-more" type="button" data-track="enterprise" aria-expanded="false" aria-controls="tiers"><span>Explorer Enterprise</span><svg class="i"><use href="#i-chev"/></svg></button>
-          </div>
+          <button class="offer-more" type="button" data-track="enterprise" aria-expanded="false" aria-controls="tiers"><span>Explorer Enterprise</span><svg class="i"><use href="#i-arrow"/></svg></button>
         </article>
       </div>
       <div class="tiers" id="tiers" hidden>
-        <div class="tiers-h"><h3 id="tiersTitle"></h3><p class="fine">Aperçu indicatif : le contenu des formules peut encore évoluer.</p></div>
+        <div class="tiers-h"><div><h3 id="tiersTitle"></h3><p class="fine">Aperçu indicatif : le contenu des formules peut encore évoluer.</p></div><a class="btn btn-white" id="tiersCta" href="#"><span>Créer ma société</span><svg class="i"><use href="#i-arrow"/></svg></a></div>
         <div class="tiers-grid" id="tiersGrid"></div>
       </div>
       <p class="fine offers-note">Les tarifs détaillés seront disponibles au lancement.</p>
@@ -477,7 +473,7 @@
     <div class="wrap">
       <div class="sec-head center rv">
         <span class="eyebrow">Pour qui</span>
-        <h2 id="h-profils">Où que vous en soyez, ZidStep démarre là.</h2>
+        <h2 id="h-profils">Votre point de départ, votre parcours.</h2>
         <p class="lede">Une idée, une société déjà immatriculée ou une équipe qui grandit : le parcours s'adapte à votre point de départ.</p>
       </div>
       <div class="paths">
@@ -575,7 +571,7 @@
   </div>
 </footer>
 
-<script src="en.js?v=30"></script>
-<script src="app.js?v=30"></script>
+<script src="en.js?v=39"></script>
+<script src="app.js?v=39"></script>
 </body>
 </html>
