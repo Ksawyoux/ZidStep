@@ -5,211 +5,287 @@
      an empty target shows a short "coming soon" message instead of a dead link. */
   const CTA_TARGETS = { create: '', existing: '', enterprise: '' };
 
-  const AR = window.ZS_AR || {};
-  const FR = {};
-  const FR_EXTRA = { 'cta.soon': "Le parcours d'inscription est en préparation. Il sera disponible très bientôt." };
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const norm = (s) => s.replace(/\s+/g, ' ').trim();
+  const EN = window.ZS_EN || {};
   let lang = 'fr';
 
-  const t = (key) => (lang === 'ar' ? AR[key] : FR[key] || FR_EXTRA[key]) ?? FR[key] ?? key;
-  const L = (o) => (o == null ? '' : typeof o === 'string' ? o : o[lang]);
-  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  // French grouping uses a narrow no-break space; Arabic pages keep Western digits with the dirham written out.
-  const money = (n) => {
-    const s = Math.abs(n).toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/[\u202F ]/g, '\u00A0');
-    return (n < 0 ? '−' : '') + s + (lang === 'ar' ? ' درهم' : ' MAD');
-  };
-
-  /* ---------- copy capture ---------- */
-  $$('[data-t]').forEach((el) => { const k = el.dataset.t; if (!(k in FR)) FR[k] = el.innerHTML; });
-  $$('[data-t-attr]').forEach((el) => {
-    el.dataset.tAttr.split(';').forEach((pair) => {
-      const [attr, key] = pair.split(':');
-      if (!(key in FR)) FR[key] = el.getAttribute(attr) || '';
-    });
-  });
-
-  /* ---------- audience row ---------- */
-  const WHO = {
-    fr: ['Freelances', 'Auto-entrepreneurs', 'Studios créatifs', 'Agences', 'Commerçants', 'Consultants', 'Cabinets', 'PME'],
-    ar: ['المستقلون', 'المقاولون الذاتيون', 'الاستوديوهات الإبداعية', 'الوكالات', 'التجار', 'المستشارون', 'المكاتب', 'المقاولات الصغرى والمتوسطة']
-  };
-  function renderWho() {
-    $('#who').innerHTML = WHO[lang].map((w) => `<span>${esc(w)}</span>`).join('');
-  }
-
-  /* ---------- journey ---------- */
-  const ok = (fr, ar) => ['ok', { fr, ar }];
-  const live = (fr, ar) => ['live', { fr, ar }];
-  const soon = (fr, ar) => ['soon', { fr, ar }];
-  const due = (fr, ar) => ['due', { fr, ar }];
-  const sent = (fr, ar) => ['sent', { fr, ar }];
-  const M = (n) => ({ money: n });
-
-  const JOURNEY = {
-    create: {
-      sub: { fr: 'Création', ar: 'التأسيس' },
-      chip: { fr: 'En direct', ar: 'مباشر' },
-      note: { fr: "Parcours type d'une SARL. Délais indicatifs : ils dépendent du CRI et de la disponibilité du nom.", ar: 'مسار نموذجي لشركة ذات مسؤولية محدودة. الآجال تقريبية وتتوقف على المركز الجهوي للاستثمار وتوفر الاسم.' },
-      steps: [
-        { title: { fr: 'Réservez votre nom', ar: 'احجز اسم شركتك' }, when: { fr: 'Jour 1', ar: 'اليوم 1' },
-          text: { fr: "Nous déposons la demande de certificat négatif auprès de l'OMPIC et vous proposons des alternatives si le nom est déjà pris.", ar: 'نودع طلب الشهادة السلبية لدى OMPIC ونقترح عليك بدائل إذا كان الاسم مأخوذًا.' },
-          screen: { h: { fr: 'Certificat négatif', ar: 'الشهادة السلبية' }, sub: { fr: 'Disponibilité du nom', ar: 'توفر الاسم' },
-            rows: [['Atlas Studio', ok('Disponible', 'متاح')], ['Atlas Studio Maroc', ok('Disponible', 'متاح')], ['Atlas Design', due('Déjà pris', 'مأخوذ')], [{ fr: 'Demande OMPIC', ar: 'طلب OMPIC' }, live('Déposée', 'مودَع')]] } },
-        { title: { fr: 'Signez vos statuts', ar: 'وقّع النظام الأساسي' }, when: { fr: 'Jours 2 à 3', ar: 'اليومان 2 و3' },
-          text: { fr: "Notre partenaire juridique rédige les statuts de votre SARL. Vous relisez, vous signez, il s'occupe de la légalisation.", ar: 'يحرّر شريكنا القانوني النظام الأساسي لشركتك. تراجعه وتوقّعه، وهو يتكفل بالمصادقة.' },
-          screen: { h: { fr: 'Statuts de la SARL', ar: 'النظام الأساسي للشركة' }, sub: { fr: 'Préparés par notre partenaire juridique', ar: 'من إعداد شريكنا القانوني' },
-            rows: [[{ fr: 'Forme juridique', ar: 'الشكل القانوني' }, { fr: 'SARL', ar: 'ش.م.م' }], [{ fr: 'Capital social', ar: 'الرأسمال' }, M(10000)], [{ fr: 'Associés', ar: 'الشركاء' }, { fr: '2 · 50 % / 50 %', ar: '2 · 50% / 50%' }], [{ fr: 'Signature', ar: 'التوقيع' }, ok('Signés', 'موقَّع')]] } },
-        { title: { fr: 'Déposez le capital chez CIH', ar: 'أودع الرأسمال لدى CIH' }, when: { fr: 'Jour 3', ar: 'اليوم 3' },
-          text: { fr: "Un compte bloqué CIH s'ouvre à votre nom. Il deviendra votre compte pro dès l'immatriculation, sans nouveau dossier.", ar: 'يُفتح باسمك حساب مجمَّد لدى CIH، يتحول إلى حسابك المهني فور التسجيل، دون ملف جديد.' },
-          screen: { h: { fr: 'Compte bloqué CIH', ar: 'حساب مجمَّد لدى CIH' }, sub: { fr: 'Dépôt du capital social', ar: 'إيداع الرأسمال' },
-            rows: [[{ fr: 'Banque', ar: 'البنك' }, 'CIH Bank'], [{ fr: 'Montant déposé', ar: 'المبلغ المودَع' }, M(10000)], [{ fr: 'Attestation de blocage', ar: 'شهادة التجميد' }, ok('Émise', 'صادرة')], [{ fr: 'Conversion en compte pro', ar: 'التحويل إلى حساب مهني' }, soon("À l'immatriculation", 'عند التسجيل')]] } },
-        { title: { fr: 'Immatriculation au CRI', ar: 'التسجيل لدى المركز الجهوي للاستثمار' }, when: { fr: 'Jours 4 à 12', ar: 'من اليوم 4 إلى 12' },
-          text: { fr: 'Registre de commerce, identifiant fiscal, ICE et affiliation CNSS : nous suivons le dossier et vous prévenons à chaque validation.', ar: 'السجل التجاري، التعريف الضريبي، ICE والانخراط في الضمان الاجتماعي: نتابع الملف ونخبرك عند كل مصادقة.' },
-          screen: { h: { fr: 'Dossier CRI', ar: 'ملف المركز الجهوي للاستثمار' }, sub: { fr: 'Casablanca-Settat', ar: 'الدار البيضاء-سطات' },
-            rows: [[{ fr: 'Registre de commerce', ar: 'السجل التجاري' }, ok('Validé', 'مصادَق')], [{ fr: 'Identifiant fiscal (IF)', ar: 'التعريف الضريبي' }, ok('Validé', 'مصادَق')], ['ICE', live('En cours', 'جارٍ')], ['CNSS', soon('En attente', 'في الانتظار')]] } },
-        { title: { fr: 'Votre compte pro est actif', ar: 'حسابك المهني مفعّل' }, when: { fr: 'Le jour même', ar: 'في نفس اليوم' },
-          text: { fr: 'Votre ICE et votre RC remplissent automatiquement la vérification bancaire. Carte virtuelle tout de suite, carte physique en route.', ar: 'رقم ICE والسجل التجاري يملآن التحقق البنكي تلقائيًا. بطاقة افتراضية فورًا، والبطاقة المادية في الطريق.' },
-          screen: { card: true, h: { fr: 'Compte pro activé', ar: 'الحساب المهني مفعّل' }, sub: { fr: 'Vérification bancaire pré-remplie', ar: 'تحقق بنكي معبّأ مسبقًا' },
-            rows: [['RIB', '•••• 5678'], [{ fr: 'Carte virtuelle', ar: 'البطاقة الافتراضية' }, ok('Active', 'مفعّلة')], [{ fr: 'Carte physique', ar: 'البطاقة المادية' }, live('En livraison', 'قيد التوصيل')]] } }
-      ]
+  /* Short strings produced by script, per language. Page copy lives in index.html (French) and en.js. */
+  const UI = {
+    fr: {
+      soon: "Le parcours d'inscription est en préparation. Il sera disponible très bientôt.",
+      day: 'Jour', dayShort: 'J', to: 'à', play: 'Lire le parcours', pause: 'Mettre en pause', replay: 'Revoir le parcours',
+      menuOpen: 'Ouvrir le menu', menuClose: 'Fermer le menu', langCur: 'FR', langAria: 'Langue : Français',
+      who: ['Freelances', 'Auto-entrepreneurs', 'Studios créatifs', 'Agences', 'Commerçants', 'Consultants', 'Cabinets', 'PME']
     },
-    run: {
-      sub: { fr: 'Gestion', ar: 'التدبير' },
-      chip: { fr: 'Aujourd’hui', ar: 'اليوم' },
-      note: { fr: 'Données de démonstration.', ar: 'معطيات توضيحية.' },
-      steps: [
-        { title: { fr: 'Encaissez', ar: 'حصّل' }, when: { fr: 'Chaque jour', ar: 'كل يوم' },
-          text: { fr: 'Une facture, un lien de paiement CIH. Le paiement reçu met la facture et le solde à jour.', ar: 'فاتورة ورابط أداء من CIH. الأداء المستلم يحدّث الفاتورة والرصيد.' },
-          screen: { h: { fr: 'INV-1050 · Kenza Design Studio', ar: 'INV-1050 · Kenza Design Studio' }, sub: { fr: 'Lien de paiement envoyé par WhatsApp', ar: 'رابط الأداء أُرسل عبر WhatsApp' },
-            rows: [[{ fr: 'Montant', ar: 'المبلغ' }, M(8000)], [{ fr: 'Échéance', ar: 'تاريخ الاستحقاق' }, { fr: '20 déc. 2026', ar: '20 دجنبر 2026' }], [{ fr: 'Statut', ar: 'الحالة' }, ok('Payée', 'مؤداة')]] } },
-        { title: { fr: 'Payez', ar: 'أدِّ' }, when: { fr: 'Partout', ar: 'في كل مكان' },
-          text: { fr: 'Cartes physiques et virtuelles, virements vers vos fournisseurs, gel en un geste.', ar: 'بطاقات مادية وافتراضية، تحويلات إلى مورّديك، وتجميد بلمسة واحدة.' },
-          screen: { h: { fr: 'Cartes', ar: 'البطاقات' }, sub: { fr: '2 physiques · 3 virtuelles', ar: '2 مادية · 3 افتراضية' },
-            rows: [['Office card ••4821', ok('Active', 'مفعّلة')], ['Ads ••1907', ok('Active', 'مفعّلة')], ['Travel card ••7310', sent('Gelée', 'مجمّدة')]] } },
-        { title: { fr: 'Contrôlez', ar: 'راقب' }, when: { fr: 'En équipe', ar: 'مع الفريق' },
-          text: { fr: 'Rôles, plafonds par personne et approbation par code à usage unique.', ar: 'أدوار، سقف لكل شخص، وموافقة برمز لمرة واحدة.' },
-          screen: { h: { fr: 'Approbations', ar: 'الموافقات' }, sub: { fr: '2 paiements en attente', ar: 'أداءان في الانتظار' },
-            rows: [[{ fr: 'Omar · 18 400,00 MAD', ar: 'عمر · 18 400,00 درهم' }, soon('À approuver', 'بانتظار الموافقة')], [{ fr: 'Yassine · 9 600,00 MAD', ar: 'ياسين · 9 600,00 درهم' }, soon('À approuver', 'بانتظار الموافقة')], [{ fr: 'Plafond de Salma', ar: 'سقف سلمى' }, M(250000)]] } },
-        { title: { fr: 'Classez', ar: 'صنّف' }, when: { fr: 'Fin de mois', ar: 'نهاية الشهر' },
-          text: { fr: 'Reçus attachés, catégories automatiques et export prêt pour votre comptable.', ar: 'وصولات مرفقة، تصنيف تلقائي وتصدير جاهز لمحاسبك.' },
-          screen: { h: { fr: 'Dépenses de novembre', ar: 'مصاريف نونبر' }, sub: { fr: 'Classées automatiquement', ar: 'مصنّفة تلقائيًا' },
-            rows: [[{ fr: 'Logiciels', ar: 'البرمجيات' }, M(16302.8)], [{ fr: 'Déplacements', ar: 'التنقلات' }, M(15258)], [{ fr: 'Reçus manquants', ar: 'وصولات ناقصة' }, soon('1 à joindre', '1 للإرفاق')], [{ fr: 'Export comptable', ar: 'التصدير المحاسبي' }, ok('Prêt', 'جاهز')]] } }
-      ]
-    },
-    grow: {
-      sub: { fr: 'Croissance', ar: 'النمو' },
-      chip: { fr: 'Prévisions', ar: 'توقعات' },
-      note: { fr: 'Données de démonstration. Le financement passera par les services CIH et arrive dans une prochaine version.', ar: 'معطيات توضيحية. التمويل سيمر عبر خدمات CIH وسيأتي في نسخة قادمة.' },
-      steps: [
-        { title: { fr: 'Anticipez', ar: 'توقّع' }, when: { fr: '30 et 90 jours', ar: '30 و90 يومًا' },
-          text: { fr: 'Une prévision de trésorerie calculée sur vos factures en attente et vos dépenses récurrentes.', ar: 'توقع للخزينة محسوب من فواتيرك المنتظرة ومصاريفك المتكررة.' },
-          screen: { h: { fr: 'Prévision à 90 jours', ar: 'توقع 90 يومًا' }, sub: { fr: 'Calculée sur vos données', ar: 'محسوب من معطياتك' },
-            rows: [[{ fr: "Solde aujourd'hui", ar: 'الرصيد اليوم' }, M(128450)], [{ fr: 'Encaissements attendus', ar: 'التحصيلات المنتظرة' }, { plus: 36700 }], [{ fr: 'Dépenses prévues', ar: 'المصاريف المتوقعة' }, M(-41200)], [{ fr: 'Solde dans 90 jours', ar: 'الرصيد بعد 90 يومًا' }, M(123950)]] } },
-        { title: { fr: 'Financez', ar: 'موِّل' }, when: { fr: 'À venir', ar: 'قريبًا' },
-          text: { fr: "Vérifiez votre éligibilité et demandez une avance sur une facture en attente, via CIH.", ar: 'تحقق من أهليتك واطلب تسبيقًا على فاتورة منتظرة، عبر CIH.' },
-          screen: { h: { fr: 'Avance sur facture', ar: 'تسبيق على فاتورة' }, sub: { fr: 'Exemple de simulation', ar: 'مثال محاكاة' },
-            rows: [[{ fr: 'Facture', ar: 'الفاتورة' }, { fr: 'INV-1047 · 12 000,00 MAD', ar: 'INV-1047 · 12 000,00 درهم' }], [{ fr: 'Avance possible', ar: 'التسبيق الممكن' }, M(9600)], [{ fr: 'Disponibilité', ar: 'التوفر' }, soon('Prochaine version', 'النسخة القادمة')]] } },
-        { title: { fr: 'Restez en règle', ar: 'ابقَ في وضعية سليمة' }, when: { fr: 'Toute l’année', ar: 'طوال السنة' },
-          text: { fr: 'Le calendrier de votre première année : CNSS, TVA, impôt sur les sociétés, avec rappels.', ar: 'رزنامة سنتك الأولى: الضمان الاجتماعي، الضريبة على القيمة المضافة، الضريبة على الشركات، مع التذكيرات.' },
-          screen: { h: { fr: 'Prochaines échéances', ar: 'المواعيد القادمة' }, sub: { fr: 'Dates indicatives', ar: 'تواريخ تقريبية' },
-            rows: [[{ fr: 'Déclaration CNSS', ar: 'تصريح الضمان الاجتماعي' }, { fr: '10 janv. 2027', ar: '10 يناير 2027' }], [{ fr: 'TVA du trimestre', ar: 'الضريبة على القيمة المضافة للفصل' }, { fr: '31 janv. 2027', ar: '31 يناير 2027' }], [{ fr: "Acompte d'IS", ar: 'تسبيق الضريبة على الشركات' }, { fr: '31 mars 2027', ar: '31 مارس 2027' }]] } }
-      ]
+    en: {
+      soon: 'Sign-up is being prepared. It will be available very soon.',
+      day: 'Day', dayShort: 'D', to: 'to', play: 'Play the journey', pause: 'Pause', replay: 'Replay the journey',
+      menuOpen: 'Open menu', menuClose: 'Close menu', langCur: 'EN', langAria: 'Language: English',
+      who: ['Freelancers', 'Auto-entrepreneurs', 'Creative studios', 'Agencies', 'Retailers', 'Consultants', 'Firms', 'SMBs']
     }
   };
+  const t = (k) => UI[lang][k];
 
-  let track = 'create', current = 0, timer = null, userTook = false, inView = false;
+  // French groups digits with a no-break space, English with commas; the no-break space keeps an amount on one line.
+  const money = (n) => {
+    const s = Math.abs(n).toLocaleString(lang === 'en' ? 'en-US' : 'fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/[  ]/g, ' ');
+    return (n < 0 ? '−' : '') + s + ' MAD';
+  };
 
-  function cell(v) {
-    if (Array.isArray(v)) return `<span class="chip ${v[0]}">${esc(L(v[1]))}</span>`;
-    if (v && typeof v === 'object' && 'money' in v) return `<b class="num">${esc(money(v.money))}</b>`;
-    if (v && typeof v === 'object' && 'plus' in v) return `<b class="num">+${esc(money(v.plus))}</b>`;
-    return `<b>${esc(L(v))}</b>`;
-  }
-
-  function renderJourney(animate) {
-    const J = JOURNEY[track];
-    $('#jsteps').innerHTML = J.steps.map((s, i) => {
-      const state = i < current ? 'done' : '';
-      return `<li><button type="button" class="jstep ${state}" data-step="${i}" ${i === current ? 'aria-current="step"' : ''}>
-        <span class="n">${i < current ? '<svg class="i" aria-hidden="true"><use href="#i-check"/></svg>' : i + 1}</span>
-        <span><span class="t"><b>${esc(L(s.title))}</b><span class="when">${esc(L(s.when))}</span></span><p>${esc(L(s.text))}</p></span>
-      </button></li>`;
-    }).join('');
-    const s = J.steps[current], sc = s.screen;
-    $('#screenSub').textContent = `${L(J.sub)} · ${lang === 'ar' ? `الخطوة ${current + 1} من ${J.steps.length}` : `étape ${current + 1} sur ${J.steps.length}`}`;
-    $('#screenChip').textContent = L(J.chip);
-    $('#rail').innerHTML = J.steps.map((_, i) => `<i class="${i < current ? 'done' : i === current ? 'now' : ''}"></i>`).join('');
-    const card = sc.card ? `<div class="mini-card" aria-hidden="true"><svg class="swoosh" viewBox="0 0 200 120"><path d="M10 110 C 70 104, 130 80, 176 34" fill="none" stroke="#F07433" stroke-width="7" stroke-linecap="round"/></svg><span class="brand">Zid<em>Step</em></span><span class="pan num">•••• •••• •••• 4821</span><svg class="rings" viewBox="0 0 56 34"><circle cx="18" cy="17" r="14" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="38" cy="17" r="14" fill="none" stroke="#fff" stroke-width="2.4"/></svg></div>` : '';
-    const screen = $('#screen');
-    screen.innerHTML = `<div class="${animate ? 'swap' : ''}">${card}<h3>${esc(L(sc.h))}</h3><p class="sub">${esc(L(sc.sub))}</p>
-      <div class="kvs">${sc.rows.map(([k, v]) => `<div><span>${esc(L(k))}</span>${cell(v)}</div>`).join('')}</div></div>`;
-    $('#jnote').textContent = L(J.note);
-    $$('.jstep').forEach((b) => b.addEventListener('click', () => { userTook = true; stop(); current = +b.dataset.step; renderJourney(true); }));
-  }
-
-  function setTrack(next, focus) {
-    track = next; current = 0;
-    $$('[data-track]').forEach((b) => {
-      const on = b.dataset.track === next;
-      b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;
-      if (on) { $('#journeyPanel').setAttribute('aria-labelledby', b.id); if (focus) b.focus(); }
-    });
-    renderJourney(true);
-  }
-  $$('[data-track]').forEach((b) => {
-    b.addEventListener('click', () => { userTook = true; stop(); setTrack(b.dataset.track); });
-    b.addEventListener('keydown', (e) => {
-      const tabs = $$('[data-track]'), i = tabs.indexOf(b);
-      const fwd = lang === 'ar' ? 'ArrowLeft' : 'ArrowRight', back = lang === 'ar' ? 'ArrowRight' : 'ArrowLeft';
-      let n = -1;
-      if (e.key === fwd) n = (i + 1) % tabs.length;
-      if (e.key === back) n = (i - 1 + tabs.length) % tabs.length;
-      if (n > -1) { e.preventDefault(); userTook = true; stop(); setTrack(tabs[n].dataset.track, true); }
-    });
+  /* The phone in the intelligent-banking scenes shows the same interfaces as the four cards below it.
+     Cloned before the copy is indexed so the clones switch language with everything else. */
+  $$('#era .era-card .era-ui').forEach((ui) => {
+    const s = document.createElement('div');
+    s.className = 'era-screen';
+    s.append(ui.cloneNode(true));
+    $('#era .era-device').append(s);
   });
 
-  // Auto-advance only while the section is visible and the visitor hasn't taken over.
-  function tick() {
-    const n = JOURNEY[track].steps.length;
-    current = (current + 1) % n;
-    renderJourney(true);
+  /* ---------- page copy: remember the French source once, swap in English on demand ---------- */
+  const SKIP = '#sFeed, #sTicks, #sPhase, #sDay, #sTitle, #sText, #sPlay, #who, [data-money], svg, script, style, .toast';
+  const textNodes = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+    if (!n.textContent.trim() || n.parentElement.closest(SKIP)) continue;
+    textNodes.push({ node: n, fr: n.textContent });
   }
-  function start() { if (reduced || userTook || timer) return; timer = setInterval(tick, 4200); }
-  function stop() { clearInterval(timer); timer = null; }
-  const jObs = new IntersectionObserver((es) => es.forEach((e) => { inView = e.isIntersecting; inView ? start() : stop(); }), { threshold: 0.35 });
-  jObs.observe($('#parcours'));
-  document.addEventListener('visibilitychange', () => { document.hidden ? stop() : inView && start(); });
+  const attrEls = $$('[aria-label]').filter((el) => !el.closest(SKIP) && el.id !== 'menuBtn' && el.id !== 'lang')
+    .map((el) => ({ el, fr: el.getAttribute('aria-label') }));
+  const meta = $('meta[name="description"]');
+  const frTitle = document.title, frDesc = meta.content;
+  const tr = (fr) => (lang === 'en' ? EN[norm(fr)] ?? fr : fr);
 
-  /* ---------- language ---------- */
-  function applyLang(next) {
-    lang = next === 'ar' ? 'ar' : 'fr';
-    const root = document.documentElement;
-    root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    $('.toast')?.remove(); // a message in the old language would read backwards under the new direction
-    $$('[data-t]').forEach((el) => {
-      const v = lang === 'ar' ? AR[el.dataset.t] : FR[el.dataset.t];
-      if (v != null) el.innerHTML = v;
+  function applyCopy() {
+    textNodes.forEach(({ node, fr }) => {
+      const en = lang === 'en' ? EN[norm(fr)] : null;
+      // keep the surrounding whitespace so inline words and punctuation stay spaced as in the source
+      // French puts a space before ":" and ";", English does not
+      const lead = en != null && /^[:;!?]/.test(en) ? '' : fr.match(/^\s*/)[0];
+      node.textContent = en == null ? fr : lead + en + fr.match(/\s*$/)[0];
     });
-    $$('[data-t-attr]').forEach((el) => {
-      el.dataset.tAttr.split(';').forEach((pair) => {
-        const [attr, key] = pair.split(':');
-        const v = lang === 'ar' ? AR[key] : FR[key];
-        if (v != null) el.setAttribute(attr, v);
-      });
-    });
+    attrEls.forEach(({ el, fr }) => el.setAttribute('aria-label', tr(fr)));
+    document.title = tr(frTitle);
+    meta.content = tr(frDesc);
     $$('[data-money]').forEach((el) => { el.textContent = money(+el.dataset.money); });
-    const label = $('[data-lang-label]');
-    label.textContent = lang === 'ar' ? 'Français' : 'العربية';
-    label.lang = lang === 'ar' ? 'fr' : 'ar';
-    renderWho();
-    renderJourney(false);
-    try { localStorage.setItem('zs-lang', lang); } catch (e) { /* storage blocked: language still applies for this visit */ }
+    $('#who').innerHTML = t('who').map((w) => `<span>${esc(w)}</span>`).join('');
   }
-  $('#lang').addEventListener('click', () => applyLang(lang === 'ar' ? 'fr' : 'ar'));
-  $$('[data-set-lang]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); applyLang(a.dataset.setLang); window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }); }));
+
+  /* ---------- hero: the camera moves into the light, then the light becomes the first banking scene ----------
+     q (0..1) is progress through the pinned hero. 0-0.2 the copy lifts away, 0.15-0.75 the atmosphere
+     scales toward the viewer, 0.55-0.9 the blue of scene 01 fills the frame. The era
+     section sits underneath (pulled up by one viewport) and is held hidden until it lines up exactly. */
+  const hero = $('#hero'), heroPin = $('.hero-pin', hero), heroBlue = $('.hero-blue', hero);
+  const small = window.matchMedia('(max-width: 680px)');
+  const smooth = (x) => x * x * (3 - 2 * x);
+  let heroQueued = false;
+  function heroFrame() {
+    heroQueued = false;
+    const still = reduced || small.matches;
+    const r = hero.getBoundingClientRect(), vh = heroPin.offsetHeight;
+    const q = still ? 0 : Math.min(1, Math.max(0, -r.top / (r.height - vh)));
+    hero.style.setProperty('--q', q.toFixed(4));
+    hero.style.setProperty('--k', smooth(Math.min(1, Math.max(0, (q - 0.15) / 0.6))).toFixed(4));
+    heroBlue.style.opacity = smooth(Math.min(1, Math.max(0, (q - 0.55) / 0.35))).toFixed(3);
+    const held = !still && r.bottom > vh + 1;
+    if (era.classList.contains('held') !== held) {
+      era.classList.toggle('held', held);
+      if (!held) { scene = -1; eraFrame(); } // replay scene 01 as the frame hands over
+    }
+  }
+  window.addEventListener('scroll', () => { if (!heroQueued) { heroQueued = true; requestAnimationFrame(heroFrame); } }, { passive: true });
+  window.addEventListener('resize', heroFrame);
+  small.addEventListener('change', heroFrame);
+
+  /* ---------- intelligent banking ----------
+     One progress value p (0..1) over the pinned scroll. Up to 0.66 it walks through four full-screen
+     scenes; from 0.68 the backdrop shrinks into the Copilot card while the other cards and the
+     heading arrive. The backdrop always carries the art of the card it lands on, so nothing jumps. */
+  const era = $('#era');
+  const eraPin = $('.era-pin', era), eraBg = $('.era-bg', era), eraScenes = $('.era-scenes', era);
+  const eraItems = $$('.era-item', era), eraLast = $('.era-item:last-child .era-card', era);
+  const sceneEls = $$('.era-scene', era), dotEls = $$('.era-dots i', era), bgLayers = $$('i', eraBg);
+  const screens = $$('.era-screen', era);
+  const ease = (x) => 1 - Math.pow(1 - x, 3);
+  const clamp01 = (x) => Math.min(1, Math.max(0, x));
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  // restart a card's CSS moment, and count its balance up when it has a starting value
+  function goLive(root) {
+    root.classList.remove('live');
+    void root.offsetWidth;
+    root.classList.add('live');
+    $$('[data-from]', root).forEach((el) => {
+      const from = +el.dataset.from, to = +el.dataset.money, t0 = performance.now();
+      if (reduced) { el.textContent = money(to); return; }
+      const step = (now) => {
+        const k = ease(clamp01((now - t0) / 1100));
+        el.textContent = money(Math.round(lerp(from, to, k)));
+        if (k < 1 && root.classList.contains('live')) requestAnimationFrame(step);
+      };
+      el.textContent = money(from);
+      setTimeout(() => requestAnimationFrame(step), 1100);
+    });
+  }
+
+  let eraQueued = false, scene = -1, cardsLive = false;
+  function eraFrame() {
+    eraQueued = false;
+    const still = reduced || small.matches;
+    let p = 1;
+    if (!still) {
+      const r = era.getBoundingClientRect();
+      p = clamp01((-r.top / (r.height - window.innerHeight)) * 1.08);
+    }
+
+    const next = Math.min(3, Math.floor(clamp01(p / 0.66) * 4));
+    if (!still && next !== scene) {
+      scene = next;
+      sceneEls.forEach((el, i) => el.classList.toggle('on', i === scene));
+      dotEls.forEach((el, i) => el.classList.toggle('on', i <= scene));
+      bgLayers.forEach((el, i) => el.classList.toggle('on', i === scene));
+      screens.forEach((el, i) => el.classList.toggle('on', i === scene));
+      goLive(screens[scene]);
+    }
+
+    const t = still ? 1 : ease(clamp01((p - 0.68) / 0.2));
+    if (t >= 1) {
+      eraBg.style.visibility = 'hidden';
+      eraScenes.style.visibility = 'hidden';
+    } else {
+      const pr = eraPin.getBoundingClientRect(), cr = eraLast.getBoundingClientRect();
+      Object.assign(eraBg.style, {
+        visibility: 'visible',
+        left: `${lerp(0, cr.left - pr.left, t)}px`, top: `${lerp(0, cr.top - pr.top, t)}px`,
+        width: `${lerp(pr.width, cr.width, t)}px`, height: `${lerp(pr.height, cr.height, t)}px`,
+        borderRadius: `${lerp(0, 24, t)}px`
+      });
+      eraScenes.style.visibility = 'visible';
+      eraScenes.style.opacity = (1 - clamp01(t / 0.35)).toFixed(3);
+    }
+
+    eraItems.forEach((el, i) => {
+      const r = still ? 1 : ease(clamp01((p - 0.74 - i * 0.03) / 0.14));
+      el.style.setProperty('--r', r.toFixed(3));
+    });
+    era.style.setProperty('--h', (still ? 1 : ease(clamp01((p - 0.8) / 0.15))).toFixed(3));
+
+    const show = still ? true : p > 0.8;
+    if (show && !cardsLive) { cardsLive = true; $$('.era-card', era).forEach(goLive); }
+    if (!show && p < 0.6) cardsLive = false;
+  }
+  window.addEventListener('scroll', () => { if (!eraQueued) { eraQueued = true; requestAnimationFrame(eraFrame); } }, { passive: true });
+  window.addEventListener('resize', eraFrame);
+  small.addEventListener('change', eraFrame);
+  if (small.matches && !reduced && 'IntersectionObserver' in window) {
+    // on phones the cards are a plain row: play their moments when the row scrolls into view
+    cardsLive = true;
+    const eo = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { goLive(e.target); eo.unobserve(e.target); } }), { threshold: 0.5 });
+    $$('.era-card', era).forEach((c) => eo.observe(c));
+  }
+  eraFrame();
+  heroFrame();
+
+  /* ---------- how it works: day scrubber ----------
+     A typical SARL path in working days. `until` marks a step still in progress before that day.
+     Built per language because amounts are formatted for the reader. */
+  const L = (fr, en) => (lang === 'en' ? en : fr);
+  const events = () => [
+    { d: 1, phase: L('Création', 'Formation'), icon: 'i-doc', title: L('Nom réservé', 'Name reserved'),
+      meta: L('Certificat négatif · OMPIC', 'Name certificate · OMPIC'), chip: ['blue', L('Déposé', 'Filed')],
+      text: L("Nous déposons la demande de certificat négatif auprès de l'OMPIC et vous proposons des alternatives si le nom est déjà pris.",
+        'We file the name certificate request with OMPIC and suggest alternatives if the name is already taken.') },
+    { d: 3, phase: L('Création', 'Formation'), icon: 'i-doc', title: L('Statuts signés', 'Articles signed'),
+      meta: L('SARL · 2 associés · signature électronique', 'SARL · 2 partners · e-signature'), chip: ['green', L('Signés', 'Signed')],
+      text: L("Notre partenaire juridique rédige les statuts. Vous relisez, vous signez en ligne, il s'occupe de la légalisation.",
+        'Our legal partner drafts the articles of association. You review, sign online, and they handle the legalisation.') },
+    { d: 3, phase: L('Création', 'Formation'), icon: 'i-bank', title: L('Capital déposé chez CIH', 'Capital deposited at CIH'),
+      meta: `${money(10000)} · ${L('compte bloqué', 'escrow account')}`, chip: ['green', L('Attestation émise', 'Certificate issued')],
+      text: L("Un compte bloqué CIH s'ouvre à votre nom. Il deviendra votre compte pro dès l'immatriculation, sans nouveau dossier.",
+        'A CIH escrow account opens in your name. It becomes your business account at registration, with no new application.') },
+    { d: 4, until: 12, phase: L('Immatriculation', 'Registration'), icon: 'i-shield', title: L('Immatriculation au CRI', 'CRI registration'),
+      meta: 'RC · IF · ICE · CNSS', chip: ['blue', L('En cours', 'In progress')], doneChip: ['green', L('Validée', 'Approved')],
+      text: L('Registre de commerce, identifiant fiscal, ICE et affiliation CNSS : nous suivons le dossier et vous prévenons à chaque validation.',
+        'Trade register, tax ID, ICE and CNSS enrolment: we follow the file and let you know at every approval.') },
+    { d: 12, phase: 'Activation', icon: 'i-card', title: L('Compte pro actif', 'Business account active'),
+      meta: L('RIB •••• 5678 · carte virtuelle prête', 'RIB •••• 5678 · virtual card ready'), chip: ['green', L('Actif', 'Active')],
+      text: L('Votre ICE et votre RC remplissent automatiquement la vérification bancaire. Carte virtuelle tout de suite, carte physique en route.',
+        'Your ICE and RC fill in the bank verification automatically. Virtual card right away, physical card on its way.') },
+    { d: 13, phase: L('Activité', 'Trading'), icon: 'i-link', title: L('Première facture envoyée', 'First invoice sent'),
+      meta: `INV-1050 · Kenza Design Studio · ${money(8000)}`, chip: ['blue', L('Envoyée', 'Sent')],
+      text: L('Une facture avec un lien de paiement CIH, envoyée par WhatsApp en moins d’une minute.',
+        'An invoice with a CIH payment link, sent over WhatsApp in under a minute.') },
+    { d: 15, phase: L('Premier encaissement', 'First payment'), icon: 'i-down', money: true, title: `+${money(8000)} ${L('reçus', 'received')}`,
+      meta: L('Facture INV-1050 passée en « Payée »', 'Invoice INV-1050 marked “Paid”'), chip: ['green', L('Payée', 'Paid')],
+      text: L('Le paiement arrive sur votre compte pro, la facture se marque payée et votre solde se met à jour. Votre entreprise encaisse.',
+        'The payment lands in your business account, the invoice marks itself paid and your balance updates. Your business is getting paid.') }
+  ];
+  const MAX = 15;
+  const range = $('#sRange'), feed = $('#sFeed'), playBtn = $('#sPlay');
+  const KEY_DAYS = [1, 4, 12, 15];
+  const EVENT_DAYS = [...new Set(events().map((e) => e.d))];
+
+  function renderTicks() {
+    $('#sTicks').innerHTML = EVENT_DAYS.map((d) => {
+      const pct = ((d - 1) / (MAX - 1)) * 100;
+      return `<span data-d="${d}" class="${KEY_DAYS.includes(d) ? 'key' : ''}" style="left:${pct}%">${t('dayShort')}${d}</span>`;
+    }).join('');
+  }
+
+  let shown = 0; // how many events were visible last render, to animate only the new ones
+  function render(day) {
+    const visible = events().filter((e) => e.d <= day);
+    const latest = visible[visible.length - 1];
+    range.style.setProperty('--fill', `${((day - 1) / (MAX - 1)) * 100}%`);
+    range.setAttribute('aria-valuetext', `${t('day')} ${day} : ${latest.title}`);
+    $('#sDay').textContent = day;
+    $('#sPhase').textContent = latest.phase;
+    $('#sTitle').textContent = latest.title;
+    $('#sText').textContent = latest.text;
+    $$('#sTicks span').forEach((s) => s.classList.toggle('on', +s.dataset.d <= day));
+
+    feed.innerHTML = visible.slice().reverse().map((e, i) => {
+      const chip = e.until && day >= e.until ? e.doneChip : e.chip;
+      const isNew = visible.length > shown && i < visible.length - shown;
+      return `<li class="ev${i === 0 ? ' latest' : ''}${e.money ? ' money' : ''}${isNew && !reduced ? ' enter' : ''}">
+        <span class="ico"><svg class="i" aria-hidden="true"><use href="#${e.icon}"/></svg></span>
+        <span><b>${esc(e.title)}</b><small>${t('day')} ${e.d}${e.until ? ` ${t('to')} ${e.until}` : ''} · ${esc(e.meta)}</small></span>
+        <span class="chip ${chip[0]}">${esc(chip[1])}</span></li>`;
+    }).join('');
+    shown = visible.length;
+  }
+
+  let timer = null, played = false;
+  function setPlayIcon(playing) {
+    const atEnd = +range.value >= MAX;
+    playBtn.innerHTML = `<svg class="i" aria-hidden="true"><use href="#${playing ? 'i-pause' : atEnd ? 'i-replay' : 'i-play'}"/></svg>`;
+    playBtn.setAttribute('aria-label', playing ? t('pause') : atEnd ? t('replay') : t('play'));
+  }
+  function stop() { clearInterval(timer); timer = null; setPlayIcon(false); }
+  function play() {
+    if (+range.value >= MAX) { range.value = 1; shown = 0; render(1); }
+    clearInterval(timer);
+    timer = setInterval(() => {
+      const next = +range.value + 1;
+      range.value = next; render(next);
+      if (next >= MAX) stop();
+    }, 520);
+    setPlayIcon(true);
+  }
+  playBtn.addEventListener('click', () => (timer ? stop() : play()));
+  range.addEventListener('input', () => { stop(); render(+range.value); });
+
+  // Play once on first view so the section explains itself; the visitor can take over at any moment.
+  if (!reduced && 'IntersectionObserver' in window) {
+    const so = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting && !played) { played = true; so.disconnect(); play(); }
+    }), { threshold: 0.45 });
+    so.observe($('#scrub'));
+  }
+  document.addEventListener('visibilitychange', () => { if (document.hidden && timer) stop(); });
 
   /* ---------- calls to action ---------- */
   let toastTimer;
@@ -222,29 +298,61 @@
   $$('[data-cta]').forEach((a) => {
     const target = CTA_TARGETS[a.dataset.cta];
     if (target) { a.href = target; return; }
-    a.addEventListener('click', (e) => { e.preventDefault(); toast(t('cta.soon')); });
+    a.addEventListener('click', (e) => { e.preventDefault(); toast(t('soon')); });
   });
 
-  /* ---------- header, menu, reveal ---------- */
+  /* ---------- header: adapts to what is under it, steps aside while reading down ---------- */
   const top = $('#top');
-  const onScroll = () => top.classList.toggle('scrolled', window.scrollY > 8);
-  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
-
   const menuBtn = $('#menuBtn'), mobileNav = $('#mobileNav');
-  const setMenu = (open) => { mobileNav.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); };
+  const dds = $$('.dd', top);
+  const anyOpen = () => mobileNav.classList.contains('open') || dds.some((d) => $('.dd-btn', d).getAttribute('aria-expanded') === 'true');
+  const under = (el, y) => { const r = el.getBoundingClientRect(); return r.top <= y && r.bottom >= y && r.height > 0; };
+  let lastY = window.scrollY, navQueued = false;
+  function navFrame() {
+    navQueued = false;
+    const y = top.offsetHeight / 2;
+    // dark = a gradient or dark band sits under the bar: the hero, the dark bands, or the full-screen era scenes
+    const eraFull = getComputedStyle(eraBg).display !== 'none' && eraBg.style.visibility === 'visible';
+    top.classList.toggle('dark', $$('#hero, .band').some((el) => under(el, y)) || (eraFull && under(eraBg, y)));
+    const cur = window.scrollY;
+    if (Math.abs(cur - lastY) > 6) {
+      top.classList.toggle('away', cur > lastY && cur > 120 && !anyOpen() && !top.contains(document.activeElement));
+      lastY = cur;
+    }
+  }
+  window.addEventListener('scroll', () => { if (!navQueued) { navQueued = true; requestAnimationFrame(navFrame); } }, { passive: true });
+  window.addEventListener('resize', navFrame);
+  top.addEventListener('focusin', () => top.classList.remove('away'));
+  navFrame();
+
+  const setDd = (dd, open) => $('.dd-btn', dd).setAttribute('aria-expanded', String(open));
+  const closeDds = (except) => dds.forEach((d) => { if (d !== except) setDd(d, false); });
+  const canHover = window.matchMedia('(hover: hover)');
+  dds.forEach((dd) => {
+    const btn = $('.dd-btn', dd);
+    btn.addEventListener('click', () => { const open = btn.getAttribute('aria-expanded') !== 'true'; closeDds(dd); setDd(dd, open); });
+    dd.addEventListener('mouseenter', () => { if (canHover.matches) { closeDds(dd); setDd(dd, true); } });
+    dd.addEventListener('mouseleave', () => { if (canHover.matches) setDd(dd, false); });
+    $$('a', dd).forEach((a) => a.addEventListener('click', () => closeDds()));
+  });
+  document.addEventListener('click', (e) => { if (!e.target.closest('.dd')) closeDds(); });
+
+  const setMenu = (open) => {
+    mobileNav.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', open);
+    menuBtn.setAttribute('aria-label', open ? t('menuClose') : t('menuOpen'));
+  };
   menuBtn.addEventListener('click', () => setMenu(!mobileNav.classList.contains('open')));
   $$('a', mobileNav).forEach((a) => a.addEventListener('click', () => setMenu(false)));
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && mobileNav.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
-
-  const navLinks = $$('.nav a');
-  const secObs = new IntersectionObserver((es) => es.forEach((e) => {
-    if (!e.isIntersecting) return;
-    navLinks.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
-  }), { rootMargin: '-45% 0px -50% 0px' });
-  ['parcours', 'outils', 'offres', 'securite', 'faq'].forEach((id) => secObs.observe(document.getElementById(id)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const openDd = dds.find((d) => $('.dd-btn', d).getAttribute('aria-expanded') === 'true');
+    if (openDd) { closeDds(); $('.dd-btn', openDd).focus(); }
+    else if (mobileNav.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
+  });
 
   if (!reduced && 'IntersectionObserver' in window) {
-    // Reveal just before an element enters, and also anything the visitor scrolled past or jumped over (hash link, fast scroll), so no block stays faded.
+    // Reveal just before an element enters, and anything already scrolled past (hash link, fast scroll), so nothing stays faded.
     const rv = new IntersectionObserver((es) => es.forEach((e) => {
       if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('in'); rv.unobserve(e.target); }
     }), { rootMargin: '0px 0px 12% 0px', threshold: 0 });
@@ -253,8 +361,96 @@
     $$('.rv').forEach((el) => el.classList.add('in'));
   }
 
-  /* ---------- boot ---------- */
+  /* ---------- features bento: one moment per panel, never all four at once ----------
+     Each panel plays when it scrolls into view (the second panel of a row waits a beat) and replays on
+     hover. The pointer position drives the panel's light and the card sheen. */
+  const bento = $('#bento');
+  const playPanel = (bp) => { bp.classList.remove('is-playing'); void bp.offsetWidth; bp.classList.add('is-playing'); };
+  if (!reduced && 'IntersectionObserver' in window) {
+    bento.classList.add('armed');
+    const bo = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      bo.unobserve(e.target);
+      setTimeout(() => playPanel(e.target), (Array.prototype.indexOf.call(bento.children, e.target) % 2) * 450);
+    }), { threshold: 0.45 });
+    $$('.bp', bento).forEach((bp) => bo.observe(bp));
+  }
+  $$('.bp', bento).forEach((bp) => {
+    bp.addEventListener('mouseenter', () => { if (!reduced && canHover.matches && bp.classList.contains('is-playing')) playPanel(bp); });
+    bp.addEventListener('pointermove', (e) => {
+      const r = bp.getBoundingClientRect();
+      const x = ((e.clientX - r.left) / r.width) * 100, y = ((e.clientY - r.top) / r.height) * 100;
+      bp.style.setProperty('--mx', `${x.toFixed(1)}%`);
+      bp.style.setProperty('--my', `${y.toFixed(1)}%`);
+      bp.style.setProperty('--sx', `${x.toFixed(1)}%`);
+    });
+  });
+
+  /* ---------- plans: each track opens its three formulas ----------
+     Same formulas as the prototype's Plans screen. No prices: they are a draft until launch. */
+  const TIERS = () => ({
+    launch: [
+      ['Launch Essential', [L('Création de société guidée', 'Guided company creation'), L('Demande de compte pro CIH', 'CIH business account application'), L('1 carte physique, 1 carte virtuelle', '1 physical card, 1 virtual card'), L('15 factures par mois', '15 invoices a month'), L('Scan de reçus : 10 par mois', 'Receipt scanning: 10 a month'), L('Copilot : limité', 'Copilot: limited')]],
+      ['Launch Plus', [L('Tout Essential, et :', 'Everything in Essential, plus:'), L('5 cartes virtuelles', '5 virtual cards'), L('100 factures par mois', '100 invoices a month'), L("Tenue comptable jusqu'à 30 écritures par mois", 'Bookkeeping up to 30 entries a month'), L('Déclarations fiscales standard', 'Standard tax filings'), L('1 consultation juridique par trimestre', '1 legal consultation a quarter')]],
+      ['Launch Premium', [L('Tout Plus, et :', 'Everything in Plus, plus:'), L('3 cartes physiques, 15 virtuelles', '3 physical, 15 virtual cards'), L('Factures illimitées', 'Unlimited invoices'), L("Paie jusqu'à 5 salariés", 'Payroll up to 5 employees'), L('1 consultation juridique par mois', '1 legal consultation a month'), L('Conseiller dédié', 'Dedicated advisor')]]
+    ],
+    business: [
+      ['Business Free', [L('Demande de compte professionnel', 'Business account application'), L('1 carte physique, 1 carte virtuelle', '1 physical card, 1 virtual card'), L('5 factures par mois', '5 invoices a month'), L('Tableau de bord essentiel', 'Basic dashboard'), L('Copilot : 5 demandes par mois', 'Copilot: 5 requests a month')]],
+      ['Business Pro', [L('3 utilisateurs, 5 cartes virtuelles', '3 users, 5 virtual cards'), L('Factures et relances illimitées', 'Unlimited invoices and reminders'), L('Catégorisation automatique des dépenses', 'Automatic expense categories'), L('Prévision de trésorerie à 30 jours', '30-day cash flow forecast'), L('Accès pour votre comptable', 'Accountant access'), L('Copilot : 50 demandes par mois', 'Copilot: 50 requests a month')]],
+      ['Business Max', [L('10 utilisateurs, 3 cartes physiques, 20 virtuelles', '10 users, 3 physical, 20 virtual cards'), L("Circuits d'approbation des paiements", 'Payment approval workflows'), L('Prévision à 90 jours', '90-day forecast'), L('Intégrations comptables avancées', 'Advanced accounting integrations'), L('Copilot : 200 demandes par mois', 'Copilot: 200 requests a month')]]
+    ],
+    enterprise: [
+      ['Enterprise Team', [L('5 à 20 salariés, 10 utilisateurs', '5–20 employees, 10 users'), L('3 départements avec budgets', '3 departments with budgets'), L("2 niveaux d'approbation", '2 approval levels'), L('Fournisseurs et paiements groupés', 'Suppliers and batch payments'), L('Prévision à 90 jours', '90-day forecast')]],
+      ['Enterprise Scale', [L('20 à 75 salariés, 30 utilisateurs', '20–75 employees, 30 users'), L("10 départements, 5 niveaux d'approbation", '10 departments, 5 approval levels'), L("Détection d'anomalies", 'Anomaly detection'), L('Intégration ERP standard', 'Standard ERP integration'), L('Prévision à 180 jours, chargé de compte', '180-day forecast, account manager')]],
+      ['Enterprise Corporate', [L('Au-delà de 75 salariés', '75+ employees'), L('Utilisateurs, cartes et approbations sur mesure', 'Custom users, cards and approvals'), L('Prévision à 365 jours', '365-day forecast'), L('Accès API avancé', 'Advanced API access'), L('Niveaux de service contractuels', 'Contractual service levels')]]
+    ]
+  });
+  const tiers = $('#tiers'), trackBtns = $$('.offer-more');
+  let openTrack = null;
+  function renderTiers() {
+    if (!openTrack) return;
+    const name = openTrack[0].toUpperCase() + openTrack.slice(1);
+    $('#tiersTitle').textContent = L(`Les formules ${name}`, `${name} plans`);
+    $('#tiersGrid').innerHTML = TIERS()[openTrack].map(([n, f]) =>
+      `<div class="tier"><h4>${esc(n)}</h4><ul>${f.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+  }
+  function setTrack(k) {
+    openTrack = openTrack === k ? null : k;
+    trackBtns.forEach((b) => b.setAttribute('aria-expanded', String(b.dataset.track === openTrack)));
+    tiers.hidden = !openTrack;
+    tiers.dataset.track = openTrack || '';
+    renderTiers();
+    if (openTrack) tiers.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
+  }
+  trackBtns.forEach((b) => b.addEventListener('click', () => setTrack(b.dataset.track)));
+
+  /* ---------- language ---------- */
+  const langBtn = $('#lang');
+  function setLang(next, persist) {
+    lang = next === 'en' ? 'en' : 'fr';
+    document.documentElement.lang = lang;
+    $('.toast')?.remove();
+    applyCopy();
+    renderTicks();
+    shown = Number.MAX_SAFE_INTEGER; // a language switch is not new progress: don't replay the entry animation
+    render(+range.value);
+    setPlayIcon(Boolean(timer));
+    setMenu(mobileNav.classList.contains('open'));
+    renderTiers();
+    $('#langCur').textContent = t('langCur');
+    langBtn.setAttribute('aria-label', t('langAria'));
+    $$('#ddLang [data-lang]').forEach((b) => b.setAttribute('aria-current', String(b.dataset.lang === lang)));
+    if (persist) {
+      try { localStorage.setItem('zs-lang', lang); } catch (e) { /* storage blocked: the choice still applies for this visit */ }
+      const url = new URL(location.href);
+      url.searchParams.set('lang', lang);
+      history.replaceState(null, '', url);
+    }
+  }
+  $$('#ddLang [data-lang]').forEach((b) => b.addEventListener('click', () => { setLang(b.dataset.lang, true); closeDds(); langBtn.focus(); }));
+
   let initial = new URLSearchParams(location.search).get('lang');
   if (!initial) { try { initial = localStorage.getItem('zs-lang'); } catch (e) { initial = null; } }
-  applyLang(initial || 'fr');
+  setLang(initial || 'fr', false);
+  shown = 1; // the first event is on screen from the start; later ones animate in
 })();
