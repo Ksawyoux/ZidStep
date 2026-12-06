@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-t="meta.title">ZidStep · Créez, bancarisez et faites grandir votre entreprise au Maroc</title>
+<meta name="description" data-t-attr="content:meta.desc" content="Création de société, compte pro CIH, cartes, factures avec lien de paiement et trésorerie : une seule app pour les entrepreneurs marocains.">
+<meta name="theme-color" content="#062349">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&family=Readex+Pro:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main" data-t="nav.skip">Aller au contenu</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="logo" viewBox="0 0 210 64">
+      <text x="2" y="42" font-family="Alexandria, sans-serif" font-weight="800" font-size="44" letter-spacing="-1.5" direction="ltr"><tspan fill="#062349">Zid</tspan><tspan fill="#2492EE">Step</tspan></text>
+      <path d="M4 60 C 38 58, 70 52, 96 40" fill="none" stroke="#F07433" stroke-width="5" stroke-linecap="round"/>
+      <path d="M90 31 L108 34 L97 48 Z" fill="#F07433"/>
+    </symbol>
+    <symbol id="logo-light" viewBox="0 0 210 64">
+      <text x="2" y="42" font-family="Alexandria, sans-serif" font-weight="800" font-size="44" letter-spacing="-1.5" direction="ltr"><tspan fill="#FFFFFF">Zid</tspan><tspan fill="#2492EE">Step</tspan></text>
+      <path d="M4 60 C 38 58, 70 52, 96 40" fill="none" stroke="#F07433" stroke-width="5" stroke-linecap="round"/>
+      <path d="M90 31 L108 34 L97 48 Z" fill="#F07433"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M8 11l4 4 4-4M5 20h14"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 9h18L12 4z"/><path d="M5.5 9v9M10 9v9M14 9v9M18.5 9v9M3 20.5h18"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 3h8l3 3v12H9z"/><path d="M6 7v14h10"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+    <symbol id="i-nfc" viewBox="0 0 24 24"><path d="M8 8.5a5 5 0 0 1 0 7M11.5 6a8.5 8.5 0 0 1 0 12M15 3.5a12 12 0 0 1 0 17"/></symbol>
+    <linearGradient id="fadeBlue" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2492EE" stop-opacity=".35"/><stop offset="1" stop-color="#2492EE" stop-opacity="0"/></linearGradient>
+  </defs>
+</svg>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="#main" aria-label="ZidStep"><svg viewBox="0 0 210 64" role="img" aria-hidden="true"><use href="#logo"/></svg></a>
+    <nav class="nav" aria-label="Navigation principale" data-t-attr="aria-label:nav.label">
+      <a href="#parcours" data-t="nav.journey">Parcours</a>
+      <a href="#outils" data-t="nav.tools">Fonctionnalités</a>
+      <a href="#offres" data-t="nav.offers">Offres</a>
+      <a href="#securite" data-t="nav.trust">Sécurité</a>
+      <a href="#faq" data-t="nav.faq">FAQ</a>
+    </nav>
+    <div class="top-actions">
+      <button class="lang" id="lang" type="button" aria-label="Lire en arabe" data-t-attr="aria-label:nav.langAria"><svg class="i"><use href="#i-globe"/></svg><span data-lang-label lang="ar">العربية</span></button>
+      <a class="btn btn-primary btn-sm" href="#" data-cta="create"><span data-t="cta.start">Commencer</span><span class="dot"><svg class="i flip"><use href="#i-arrow"/></svg></span></a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Ouvrir le menu" data-t-attr="aria-label:nav.menu"><svg class="i"><use href="#i-menu"/></svg></button>
+    </div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Menu">
+      <a href="#parcours" data-t="nav.journey">Parcours</a>
+      <a href="#outils" data-t="nav.tools">Fonctionnalités</a>
+      <a href="#offres" data-t="nav.offers">Offres</a>
+      <a href="#securite" data-t="nav.trust">Sécurité</a>
+      <a href="#faq" data-t="nav.faq">FAQ</a>
+      <a class="btn btn-primary" href="#" data-cta="create"><span data-t="cta.start">Commencer</span><span class="dot"><svg class="i flip"><use href="#i-arrow"/></svg></span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Hero -->
+  <section class="frame" aria-labelledby="h-hero">
+    <div class="hero">
+      <div class="wrap">
+        <span class="badge"><span class="pip"></span><span data-t="hero.badge">Construit sur l'API BaaS de <b>CIH Bank</b></span></span>
+        <h1 id="h-hero"><span data-t="hero.h1a">Chaque étape de votre entreprise,</span>
+          <span class="pill" aria-hidden="true"><svg viewBox="0 0 96 44" preserveAspectRatio="xMidYMid meet">
+            <rect class="bar b1" x="16" y="27" width="11" height="8" rx="2"/><rect class="bar b2" x="32" y="21" width="11" height="14" rx="2"/><rect class="bar" x="48" y="14" width="11" height="21" rx="2"/>
+            <path class="arc" d="M12 36 C 34 34, 56 26, 74 14"/><path class="head" d="M68 9 L82 9 L76 21 Z"/></svg></span>
+          <span data-t="hero.h1b">au même endroit.</span></h1>
+        <p class="lede" data-t="hero.lede">Créez votre société, ouvrez votre compte pro CIH, encaissez vos clients et pilotez votre trésorerie, dans une seule app pensée pour les entrepreneurs marocains.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#" data-cta="create"><span data-t="cta.create">Créer mon entreprise</span><span class="dot"><svg class="i flip"><use href="#i-arrow"/></svg></span></a>
+          <a class="btn btn-ghost" href="#" data-cta="existing" data-t="cta.existing">J'ai déjà une entreprise</a>
+        </div>
+      </div>
+      <div class="hero-stage" aria-label="Aperçu de l'application" data-t-attr="aria-label:hero.stageAria">
+        <div class="card card-navy c-balance">
+          <span class="lbl" data-t="hero.balance">Solde disponible</span>
+          <span class="amt num" data-money="128450">128 450,00 MAD</span>
+          <span class="delta"><svg class="i flip"><use href="#i-up"/></svg><span data-t="hero.delta"><b class="num">+25 000,00 MAD</b> encaissés cette semaine</span></span>
+          <div class="chart">
+            <svg viewBox="0 0 320 130" aria-hidden="true">
+              <line class="gl" x1="0" x2="320" y1="20" y2="20"/><line class="gl" x1="0" x2="320" y1="60" y2="60"/><line class="gl" x1="0" x2="320" y1="100" y2="100"/>
+              <path class="ar" d="M0 96 L30 92 L58 82 L88 78 L116 72 L146 80 L176 72 L206 50 L236 58 L266 50 L296 42 L320 36 L320 112 L0 112 Z"/>
+              <path class="ln" d="M0 96 L30 92 L58 82 L88 78 L116 72 L146 80 L176 72 L206 50 L236 58 L266 50 L296 42 L320 36"/>
+              <text x="0" y="127" data-t="hero.d1">5 nov.</text><text x="150" y="127" text-anchor="middle" data-t="hero.d2">20 nov.</text><text x="320" y="127" text-anchor="end" data-t="hero.d3">4 déc.</text>
+            </svg>
+          </div>
+        </div>
+        <div class="card c-track">
+          <div class="head">
+            <span class="mono-badge">AS</span>
+            <div class="co"><b>Atlas Studio SARL</b><span data-t="hero.trackSub">Création en cours · étape 4 sur 5</span></div>
+            <span class="chip live" data-t="hero.live">En direct</span>
+          </div>
+          <div class="progress" aria-hidden="true"><i></i></div>
+          <ol class="steps-mini">
+            <li><span class="tick"><svg class="i"><use href="#i-check"/></svg></span><span class="grow" data-t="hero.s1">Nom réservé auprès de l'OMPIC</span><span class="when" data-t="hero.w1">Jour 1</span></li>
+            <li><span class="tick"><svg class="i"><use href="#i-check"/></svg></span><span class="grow" data-t="hero.s2">Statuts signés</span><span class="when" data-t="hero.w2">Jour 3</span></li>
+            <li><span class="tick"><svg class="i"><use href="#i-check"/></svg></span><span class="grow" data-t="hero.s3">Capital déposé chez CIH</span><span class="when" data-t="hero.w3">Jour 3</span></li>
+            <li><span class="tick now"></span><span class="grow" data-t="hero.s4">Immatriculation au CRI</span><span class="when" data-t="hero.w4">En cours</span></li>
+            <li><span class="tick todo"></span><span class="grow" data-t="hero.s5">Compte pro actif</span><span class="when" data-t="hero.w5">À venir</span></li>
+          </ol>
+        </div>
+        <div class="c-pay">
+          <div class="card notif">
+            <span class="ico"><svg class="i"><use href="#i-down"/></svg></span>
+            <div><b data-t="hero.paid">Paiement reçu</b><div class="amt num">+<span data-money="8000">8 000,00 MAD</span></div><span data-t="hero.paidSub">Kenza Design Studio · INV-1050 · il y a 1 min</span></div>
+          </div>
+          <div class="mini-card" aria-hidden="true">
+            <svg class="swoosh" viewBox="0 0 200 120"><path d="M10 110 C 70 104, 130 80, 176 34" fill="none" stroke="#F07433" stroke-width="7" stroke-linecap="round" opacity=".9"/></svg>
+            <span class="brand">Zid<em>Step</em></span>
+            <span class="pan num">•••• •••• •••• 4821</span>
+            <svg class="rings" viewBox="0 0 56 34"><circle cx="18" cy="17" r="14" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="38" cy="17" r="14" fill="none" stroke="#fff" stroke-width="2.4"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <p class="stage-note fine" data-t="hero.note">Écrans de démonstration. Les opérations bancaires sont simulées dans le bac à sable CIH.</p>
+
+  <!-- Who it's for -->
+  <section class="marquee" aria-label="Pour qui" data-t-attr="aria-label:who.aria">
+    <div class="wrap inner">
+      <span class="lbl" data-t="who.label">Pensé pour</span>
+      <div class="track" id="who"></div>
+    </div>
+  </section>
+
+  <!-- Statement -->
+  <section class="navy-panel on-navy rv" aria-labelledby="h-why" style="margin-top:96px">
+    <div class="statement"><div class="wrap">
+      <h2 id="h-why" class="visually-hidden" data-t="why.h">Pourquoi ZidStep</h2>
+      <p class="big" data-t="why.big">Aujourd'hui, lancer une entreprise au Maroc, c'est <strong>un avocat, un rendez-vous au CRI, une agence bancaire et trois fichiers Excel</strong>. Avec ZidStep, c'est <span class="hl">un seul parcours</span>, et votre compte pro naît le même jour que votre société.</p>
+      <div class="pains">
+        <div><b data-t="why.n1">1</b><span data-t="why.p1">dossier pour la société et le compte bancaire</span></div>
+        <div><b data-t="why.n2">0</b><span data-t="why.p2">ressaisie : vos ICE et RC remplissent la vérification bancaire</span></div>
+        <div><b data-t="why.n3">5</b><span data-t="why.p3">étapes suivies en temps réel, de l'OMPIC au compte actif</span></div>
+        <div><b data-t="why.n4">12</b><span data-t="why.p4">mois d'échéances fiscales et sociales rappelées</span></div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- Journey -->
+  <section class="sec" id="parcours" aria-labelledby="h-journey">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <h2 id="h-journey" data-t="journey.h">De l'idée au premier encaissement.</h2>
+        <p class="lede" data-t="journey.lede">Créez, gérez, grandissez : chaque phase de votre entreprise a ses étapes. ZidStep vous montre toujours la suivante.</p>
+      </div>
+      <div class="tracks" role="tablist" aria-label="Phases" data-t-attr="aria-label:journey.tabsAria">
+        <button role="tab" id="tab-create" aria-selected="true" aria-controls="journeyPanel" data-track="create" data-t="journey.tCreate">Créer</button>
+        <button role="tab" id="tab-run" aria-selected="false" aria-controls="journeyPanel" data-track="run" tabindex="-1" data-t="journey.tRun">Gérer</button>
+        <button role="tab" id="tab-grow" aria-selected="false" aria-controls="journeyPanel" data-track="grow" tabindex="-1" data-t="journey.tGrow">Grandir</button>
+      </div>
+      <div class="journey" id="journeyPanel" role="tabpanel" aria-labelledby="tab-create">
+        <ol class="jsteps" id="jsteps"></ol>
+        <div>
+          <div class="device" aria-live="polite">
+            <div class="screen">
+              <div class="screen-top"><span class="mono-badge">AS</span><div class="who"><b>Atlas Studio SARL</b><span id="screenSub"></span></div><span class="chip live" id="screenChip"></span></div>
+              <div class="rail" id="rail" aria-hidden="true"></div>
+              <div class="screen-body" id="screen"></div>
+            </div>
+          </div>
+          <p class="jnote fine" id="jnote"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tools -->
+  <section class="sec" id="outils" aria-labelledby="h-tools" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <h2 id="h-tools" data-t="tools.h">Votre entreprise au quotidien, sans paperasse.</h2>
+        <p class="lede" data-t="tools.lede">Compte, cartes, factures, équipe et trésorerie partagent les mêmes données. Un paiement reçu met à jour la facture, le solde et vos prévisions en même temps.</p>
+      </div>
+      <div class="bento">
+        <article class="tile s4 rv">
+          <div class="copy"><h3 data-t="tools.invH">Factures et liens de paiement</h3><p data-t="tools.invP">Envoyez une facture avec un lien de paiement CIH. Quand le client paie, la facture passe en « Payée » toute seule.</p></div>
+          <div class="ui">
+            <div class="inv-row"><span class="no num">INV-1048</span><span class="cl">Maroc Telecom</span><span class="amtc num" data-money="7500">7 500,00 MAD</span><span class="chip due" data-t="tools.due">En retard</span></div>
+            <div class="inv-row"><span class="no num">INV-1047</span><span class="cl">Atlas Design</span><span class="amtc num" data-money="12000">12 000,00 MAD</span><span class="chip sent" data-t="tools.sent">Envoyée</span></div>
+            <div class="inv-row"><span class="no num">INV-1050</span><span class="cl">Kenza Design Studio</span><span class="amtc num" data-money="8000">8 000,00 MAD</span><span class="chip ok" data-t="tools.paid">Payée</span></div>
+            <div class="linkbar"><svg class="i"><use href="#i-link"/></svg><span>pay.zidstep.ma/inv-1048</span><svg class="i"><use href="#i-copy"/></svg></div>
+          </div>
+        </article>
+        <article class="tile s2 rv">
+          <div class="copy"><h3 data-t="tools.cardH">Cartes physiques et virtuelles</h3><p data-t="tools.cardP">Une carte par usage ou par collaborateur, avec plafond et gel en un geste.</p></div>
+          <div class="ui">
+            <div class="mini-card" aria-hidden="true" style="border-radius:0">
+              <svg class="swoosh" viewBox="0 0 200 120"><path d="M10 110 C 70 104, 130 80, 176 34" fill="none" stroke="#F07433" stroke-width="7" stroke-linecap="round"/></svg>
+              <span class="brand">Zid<em>Step</em></span><span class="pan num">•••• 4821</span>
+              <svg class="rings" viewBox="0 0 56 34"><circle cx="18" cy="17" r="14" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="38" cy="17" r="14" fill="none" stroke="#fff" stroke-width="2.4"/></svg>
+            </div>
+            <div class="card-ctrl"><span data-t="tools.online">Paiements en ligne</span><span class="toggle" role="img" aria-label="Activé" data-t-attr="aria-label:tools.on"></span></div>
+          </div>
+        </article>
+        <article class="tile s2 rv">
+          <div class="copy"><h3 data-t="tools.teamH">Équipe et approbations</h3><p data-t="tools.teamP">Rôles, plafonds par personne, et chaque paiement important validé par code.</p></div>
+          <div class="ui appr">
+            <div class="req"><span class="av">OC</span><div><b data-t="tools.req">Omar demande un virement</b><span class="num" data-t="tools.reqSub">18 400,00 MAD · Imprimerie Al Massira</span></div></div>
+            <div class="otp" aria-hidden="true"><i class="f">1</i><i class="f">2</i><i class="f">3</i><i>·</i><i>·</i><i>·</i></div>
+            <span class="go" data-t="tools.approve">Approuver</span>
+          </div>
+        </article>
+        <article class="tile s2 rv">
+          <div class="copy"><h3 data-t="tools.copH">Copilot trésorerie</h3><p data-t="tools.copP">Des réponses calculées sur vos vraies données, pas des suppositions.</p></div>
+          <div class="ui cop">
+            <span class="q" data-t="tools.copQ">Qui me doit de l'argent ?</span>
+            <span class="a" data-t="tools.copA">Deux factures en retard pour <b class="num">11 700,00 MAD</b> : Maroc Telecom et Figma. Une relance aujourd'hui est le moyen le plus rapide d'améliorer votre trésorerie.</span>
+          </div>
+        </article>
+        <article class="tile s2 rv">
+          <div class="copy"><h3 data-t="tools.ribH">Compte pro et RIB</h3><p data-t="tools.ribP">Un RIB marocain dès l'activation, des virements et un relevé mensuel prêt pour votre comptable.</p></div>
+          <div class="ui rib">
+            <div class="kv"><span data-t="tools.bank">Banque</span><b>CIH Bank</b></div>
+            <div class="kv"><span data-t="tools.holder">Titulaire</span><b>Atlas Studio SARL</b></div>
+            <div class="kv"><span>RIB</span><b class="num">•••• •••• 5678</b></div>
+            <span class="copy-btn"><svg class="i"><use href="#i-copy"/></svg><span data-t="tools.copy">Copier le RIB</span></span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Compare -->
+  <section class="sec" aria-labelledby="h-compare" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <h2 id="h-compare" data-t="cmp.h">Même entreprise, autre point de départ.</h2>
+        <p class="lede" data-t="cmp.lede">Le même projet, le même capital. La différence, c'est le nombre d'allers-retours avant d'encaisser votre premier client.</p>
+      </div>
+      <div class="compare">
+        <div class="col without rv">
+          <h3 data-t="cmp.without">Sans ZidStep</h3>
+          <ul>
+            <li><span class="mk"><svg class="i"><use href="#i-x"/></svg></span><span data-t="cmp.w1">Des semaines d'allers-retours entre le CRI, l'avocat et la banque</span></li>
+            <li><span class="mk"><svg class="i"><use href="#i-x"/></svg></span><span data-t="cmp.w2">Le compte bancaire s'ouvre après la société, avec les mêmes papiers à refournir</span></li>
+            <li><span class="mk"><svg class="i"><use href="#i-x"/></svg></span><span data-t="cmp.w3">Factures sur Word, relances par WhatsApp</span></li>
+            <li><span class="mk"><svg class="i"><use href="#i-x"/></svg></span><span data-t="cmp.w4">Échéances de TVA et de CNSS découvertes trop tard</span></li>
+          </ul>
+        </div>
+        <div class="col with rv">
+          <h3><svg viewBox="0 0 210 64" style="height:30px;width:auto" aria-label="ZidStep" role="img"><use href="#logo-light"/></svg></h3>
+          <ul>
+            <li><span class="mk"><svg class="i"><use href="#i-check"/></svg></span><span data-t="cmp.a1"><strong>Un seul dossier</strong>, suivi étape par étape</span></li>
+            <li><span class="mk"><svg class="i"><use href="#i-check"/></svg></span><span data-t="cmp.a2"><strong>Compte pro né avec la société</strong>, sans double saisie</span></li>
+            <li><span class="mk"><svg class="i"><use href="#i-check"/></svg></span><span data-t="cmp.a3"><strong>Factures avec lien de paiement</strong>, rapprochées automatiquement</span></li>
+            <li><span class="mk"><svg class="i"><use href="#i-check"/></svg></span><span data-t="cmp.a4"><strong>Calendrier fiscal de la première année</strong>, rappels inclus</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Offers -->
+  <section class="sec" id="offres" aria-labelledby="h-offers" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <h2 id="h-offers" data-t="off.h">Trois offres, selon où vous en êtes.</h2>
+        <p class="lede" data-t="off.lede">Vous changez d'offre quand votre entreprise change. Vos données vous suivent.</p>
+      </div>
+      <div class="offers">
+        <article class="offer hero-offer rv">
+          <span class="chip live tag" data-t="off.lTag">Création</span>
+          <h3>Launch</h3>
+          <p class="for" data-t="off.lFor">Vous lancez votre entreprise.</p>
+          <ul>
+            <li><svg class="i"><use href="#i-check"/></svg><span data-t="off.l1">Création de société guidée avec notre partenaire juridique</span></li>
+            <li><svg class="i"><use href="#i-check"/></svg><span data-t="off.l2">Compte pro CIH actif dès l'immatriculation</span></li>
+            <li><svg class="i"><use href="#i-check"/></svg><span data-t="off.l3">Comptabilité et déclarations de la première année</span></li>
+            <li><svg class="i"><use href="#i-check"/></svg><span data-t="off.l4">Un conseiller dédié pendant 12 mois</span></li>
+          </ul>
+          <a class="btn btn-primary" href="#" data-cta="create"><span data-t="cta.create">Créer mon entreprise</span><span class="dot"><svg class="i flip"><use href="#i-arrow"/></svg></span></a>
+        </article>
+        <article class="offer rv">
+          <span class="chip sent tag" data-t="off.bTag">Compte pro</span>
+          <h3>Business</h3>
+          <p class="for" data-t="off.bFor">Vous avez déjà une entreprise ou un statut d'auto-entrepreneur.</p>
+          <ul>
+            <li><svg class="i"><use href="#i-check"/></svg><span data-t="off.b1">Ouverture du compte en ligne, en quelques minutes</span></li>
+            <li><svg class="i"><use href="#i-check"/></svg><span data-t="off.b2">Cartes physiques et virtuelles</span></li>
+            <li><svg class="i"><use href="#i-check"/></svg><span data-t="off.b3">Factures, liens de paiement et relances</span></li>
+            <li><svg class="i"><use href="#i-check"/></svg><span data-t="off.b4">Accès pour votre comptable</span></li>
+          </ul>
+          <a class="btn btn-ghost" href="#" data-cta="existing" data-t="cta.open">Ouvrir mon compte pro</a>
+        </article>
+        <article class="offer rv">
+          <span class="chip sent tag" data-t="off.eTag">PME</span>
+          <h3>Enterprise</h3>
+          <p class="for" data-t="off.eFor">Vous pilotez une équipe et des budgets.</p>
+          <ul>
+            <li><svg class="i"><use href="#i-check"/></svg><span data-t="off.e1">Budgets par département</span></li>
+            <li><svg class="i"><use href="#i-check"/></svg><span data-t="off.e2">Approbations à plusieurs niveaux</span></li>
+            <li><svg class="i"><use href="#i-check"/></svg><span data-t="off.e3">Paiements fournisseurs groupés</span></li>
+            <li><svg class="i"><use href="#i-check"/></svg><span data-t="off.e4">Prévisions de trésorerie jusqu'à 12 mois</span></li>
+          </ul>
+          <a class="btn btn-ghost" href="#" data-cta="enterprise" data-t="cta.talk">Parler à l'équipe</a>
+        </article>
+      </div>
+      <p class="offers-note fine" data-t="off.note">Les tarifs seront publiés au lancement.</p>
+    </div>
+  </section>
+
+  <!-- Trust -->
+  <section class="navy-panel on-navy" id="securite" aria-labelledby="h-trust">
+    <div class="sec"><div class="wrap trust">
+      <div class="rv">
+        <h2 id="h-trust" data-t="trust.h">Votre argent reste chez CIH Bank.</h2>
+        <p class="lede" style="margin-top:20px" data-t="trust.lede">ZidStep conçoit l'expérience. Les comptes, les cartes et les paiements sont opérés par CIH Bank, établissement agréé par Bank Al-Maghrib.</p>
+        <div class="bank">
+          <div class="flow"><i>ZidStep</i><svg class="i flip"><use href="#i-arrow"/></svg><i>API BaaS CIH</i><svg class="i flip"><use href="#i-arrow"/></svg><i>CIH Bank</i></div>
+        </div>
+      </div>
+      <div class="trust-list rv">
+        <div class="trust-item"><span class="ico"><svg class="i"><use href="#i-bank"/></svg></span><div><h3 data-t="trust.t1">Fonds détenus par la banque</h3><p data-t="trust.p1">Votre compte est un compte CIH à votre nom. ZidStep n'a jamais la garde de votre argent.</p></div></div>
+        <div class="trust-item"><span class="ico"><svg class="i"><use href="#i-shield"/></svg></span><div><h3 data-t="trust.t2">Vérifié à chaque étape</h3><p data-t="trust.p2">Vérification d'identité et de l'entreprise, contrôle de conformité, signature électronique et code à usage unique pour les paiements.</p></div></div>
+        <div class="trust-item"><span class="ico"><svg class="i"><use href="#i-eye"/></svg></span><div><h3 data-t="trust.t3">Rien de caché</h3><p data-t="trust.p3">Chaque frais est affiché avant que vous validiez. Pas de commission surprise.</p></div></div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec" id="faq" aria-labelledby="h-faq">
+    <div class="wrap faq">
+      <div class="rv">
+        <h2 id="h-faq" data-t="faq.h">Questions fréquentes</h2>
+        <p class="lede" style="margin-top:20px" data-t="faq.lede">Les délais indiqués sont des moyennes. Ils dépendent du CRI et de la disponibilité du nom.</p>
+      </div>
+      <div class="rv">
+        <details class="qa"><summary><span data-t="faq.q1">Combien de temps faut-il pour créer ma SARL ?</span><span class="pm"><svg class="i"><use href="#i-plus"/></svg></span></summary><p data-t="faq.a1">Comptez en général deux à trois semaines ouvrables. ZidStep vous montre en temps réel où en est chaque étape, et qui s'en occupe.</p></details>
+        <details class="qa"><summary><span data-t="faq.q2">Quels documents dois-je fournir ?</span><span class="pm"><svg class="i"><use href="#i-plus"/></svg></span></summary><p data-t="faq.a2">Votre CIN, une adresse de siège (ou une domiciliation) et la répartition du capital entre associés. Notre partenaire juridique prépare le reste.</p></details>
+        <details class="qa"><summary><span data-t="faq.q3">J'ai déjà une société. Puis-je ouvrir uniquement un compte pro ?</span><span class="pm"><svg class="i"><use href="#i-plus"/></svg></span></summary><p data-t="faq.a3">Oui. Choisissez « J'ai déjà une entreprise » : votre ICE et votre RC suffisent pour lancer la vérification.</p></details>
+        <details class="qa"><summary><span data-t="faq.q4">Qui détient mon argent ?</span><span class="pm"><svg class="i"><use href="#i-plus"/></svg></span></summary><p data-t="faq.a4">CIH Bank. ZidStep est l'application ; votre banque reste votre banque.</p></details>
+        <details class="qa"><summary><span data-t="faq.q5">Et si je suis auto-entrepreneur ?</span><span class="pm"><svg class="i"><use href="#i-plus"/></svg></span></summary><p data-t="faq.a5">L'offre Business fonctionne aussi pour les auto-entrepreneurs : facturation, encaissements et suivi de trésorerie.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Close -->
+  <section class="close on-navy" aria-labelledby="h-close">
+    <h2 id="h-close" data-t="close.h">Votre prochaine étape commence ici.</h2>
+    <p class="lede" data-t="close.lede">Que l'entreprise existe déjà ou pas encore, le parcours démarre au même endroit.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="#" data-cta="create"><span data-t="cta.create">Créer mon entreprise</span><span class="dot"><svg class="i flip"><use href="#i-arrow"/></svg></span></a>
+      <a class="btn btn-ghost" href="#" data-cta="existing" data-t="cta.existing">J'ai déjà une entreprise</a>
+    </div>
+    <svg class="big-arrow flip" viewBox="0 0 760 200" aria-hidden="true">
+      <rect x="150" y="150" width="70" height="50" rx="8" opacity=".4"/><rect x="250" y="120" width="70" height="80" rx="8" opacity=".6"/><rect x="350" y="86" width="70" height="114" rx="8" opacity=".8"/><rect x="450" y="50" width="70" height="150" rx="8"/>
+      <path class="a" d="M40 196 C 220 190, 440 150, 610 52"/><path class="h" d="M590 26 L652 30 L622 84 Z"/>
+    </svg>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#main" aria-label="ZidStep"><svg viewBox="0 0 210 64" aria-hidden="true" style="height:36px;width:118px"><use href="#logo"/></svg></a>
+        <p class="about" data-t="foot.about">Le système financier des entrepreneurs marocains : créer, bancariser et faire grandir son entreprise au même endroit.</p>
+      </div>
+      <div><h4 data-t="foot.product">Produit</h4><ul>
+        <li><a href="#parcours" data-t="nav.journey">Parcours</a></li><li><a href="#outils" data-t="nav.tools">Fonctionnalités</a></li><li><a href="#offres" data-t="nav.offers">Offres</a></li><li><a href="#securite" data-t="nav.trust">Sécurité</a></li></ul></div>
+      <div><h4 data-t="foot.res">Ressources</h4><ul>
+        <li><a href="#faq" data-t="nav.faq">FAQ</a></li><li><a href="../index.html" data-t="foot.demo">Démo de l'application</a></li></ul></div>
+      <div><h4 data-t="foot.lang">Langue</h4><ul>
+        <li><a href="?lang=fr" data-set-lang="fr" lang="fr">Français</a></li><li><a href="?lang=ar" data-set-lang="ar" lang="ar">العربية</a></li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span class="fine" data-t="foot.legal">Projet présenté au CIH Bank University Hackathon Tour 2026. Services bancaires simulés dans le bac à sable CIH.</span>
+      <span class="fine">© 2026 ZidStep</span>
+    </div>
+  </div>
+</footer>
+
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
