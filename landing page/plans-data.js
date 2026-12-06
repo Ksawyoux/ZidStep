@@ -25,7 +25,7 @@
       terms: t(
         "Toutes les formules Launch sont soumises à un engagement de 12 mois. Les frais administratifs officiels sont facturés à part. Les services professionnels sont assurés par des partenaires qualifiés, selon éligibilité et volume de travail. La domiciliation est incluse dans Premium là où elle est disponible.",
         'All Launch plans have a 12-month commitment. Government charges are billed separately. Professional services are provided through qualified partners, subject to eligibility and workload limits. Domiciliation is included with Premium where available.'),
-      action: 'demo',
+      action: 'start',
       cross: { href: 'business.html', text: t('Votre société est déjà immatriculée ?', 'Already registered?'), link: t('Découvrir Business', 'Explore Business') },
       tiers: [
         { name: 'Essential', fit: t("Pour les fondateurs seuls qui veulent de l'aide pour l'immatriculation et tiennent eux-mêmes leur comptabilité.", 'For solo founders who want help registering and plan to handle their own bookkeeping.'),

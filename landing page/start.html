@@ -1,0 +1,856 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Start my company · ZidStep Launch</title>
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@800&text=ZidStep&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Launch application: one guided page, five screens. Light, quiet, cobalt for the one thing to do next. */
+:root{
+  --bg:#FFFFFF; --canvas:#F6F6F7; --line:#EAEAEC; --line-2:#DCDCE0;
+  --ink:#18181B; --ink-2:#5E5E67; --ink-3:#71717A;
+  --accent:#2454BF; --accent-hover:#1E47A6; --accent-soft:#EEF2FC; --accent-ink:#1F4AAA;
+  --ok:#1E8A50; --ok-soft:#E7F6EC; --warn:#9A6200; --warn-soft:#FDF3E1; --danger:#C93434; --danger-soft:#FDECEC;
+  --r-sm:8px; --r-md:12px; --r-lg:16px;
+  --shadow:0 10px 30px rgba(16,16,24,.08),0 1px 2px rgba(16,16,24,.05);
+  --font:Inter,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--font);-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+::selection{background:#D9E3FA;color:var(--ink)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+a{color:var(--accent);text-underline-offset:3px}
+.num{font-variant-numeric:tabular-nums}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* top bar */
+.top{display:flex;align-items:center;gap:16px;padding:14px clamp(16px,4vw,40px);border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:20}
+.logo{display:block;width:118px;height:36px}
+.top .sp{flex:1}
+.link-btn{border:0;background:none;color:var(--ink-2);padding:8px 10px;border-radius:var(--r-sm);font-size:14px}
+.link-btn:hover{background:var(--canvas);color:var(--ink)}
+
+/* stepper */
+.stepper{display:flex;justify-content:center;gap:clamp(6px,2vw,28px);padding:22px 16px 6px;list-style:none;margin:0;flex-wrap:wrap}
+.stepper li{display:flex}
+.stepper button{display:flex;align-items:center;gap:9px;border:0;background:none;padding:6px 8px;border-radius:var(--r-sm);color:var(--ink-3);font-size:14px}
+.stepper button:disabled{cursor:default}
+.stepper button:not(:disabled):hover{background:var(--canvas);color:var(--ink)}
+.stepper .n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line-2);font-size:12px;font-weight:500;color:var(--ink-3);background:var(--bg)}
+.stepper .n svg.i{width:13px;height:13px;stroke-width:2.6}
+.stepper [aria-current="step"]{color:var(--ink);font-weight:500}
+.stepper [aria-current="step"] .n{border-color:var(--accent);background:var(--accent);color:#fff}
+.stepper .done{color:var(--ink-2)}
+.stepper .done .n{border-color:var(--ok);background:var(--ok);color:#fff}
+.bar{height:2px;background:var(--line);max-width:640px;margin:10px auto 0;border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .5s cubic-bezier(.16,1,.3,1)}
+
+/* screen */
+main{flex:1;width:100%;max-width:640px;margin:0 auto;padding:36px 20px 40px}
+.screen h1{font:500 30px/1.2 var(--font);letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+.screen .lede{color:var(--ink-2);margin:0 0 32px;font-size:16px}
+.q{margin:0 0 30px;padding:0;border:0;min-width:0}
+.q>legend,.q>.lbl{font:500 16px/1.4 var(--font);margin:0 0 12px;padding:0;display:block}
+.hint{color:var(--ink-2);font-size:14px;margin:-6px 0 12px}
+.field{display:grid;gap:6px;font-size:14px;color:var(--ink-2)}
+.field>span{display:flex;gap:8px;align-items:center}
+.input,.select,textarea.input{width:100%;height:44px;border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--bg);padding:0 12px;color:var(--ink);font-size:15px;outline:0;transition:border-color .15s,box-shadow .15s}
+textarea.input{height:auto;min-height:92px;padding:11px 12px;resize:vertical;line-height:1.5}
+.input:focus,.select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.input[aria-invalid="true"]{border-color:var(--danger)}
+.input::placeholder{color:#8E8E96}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.err{color:var(--danger);font-size:14px;margin:8px 0 0}
+
+/* choices */
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.opt{position:relative;display:flex;align-items:center;gap:10px;min-height:52px;padding:12px 14px;border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--bg);text-align:left;font-size:15px;transition:border-color .15s,background .15s}
+.opt:hover{border-color:#B9B9C0}
+.opt svg.i{color:var(--ink-2)}
+.opt[aria-pressed="true"],.opt[aria-checked="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.opt[aria-pressed="true"] svg.i,.opt[aria-checked="true"] svg.i{color:var(--accent)}
+.stack{display:grid;gap:10px}
+.opt .t{display:grid;gap:2px}
+.opt .t small{color:var(--ink-2);font-size:13px}
+.radio-dot{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line-2);flex:none;display:grid;place-items:center;background:var(--bg)}
+[aria-checked="true"] .radio-dot{border-color:var(--accent)}
+[aria-checked="true"] .radio-dot::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.reveal{margin-top:12px}
+
+/* tags and notes */
+.tag{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:500;white-space:nowrap}
+.tag svg.i{width:12px;height:12px;stroke-width:2.2}
+.tag.ai{background:var(--accent-soft);color:var(--accent-ink)}
+.tag.doc{background:var(--ok-soft);color:var(--ok)}
+.tag.gray{background:var(--canvas);color:var(--ink-2)}
+.note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:var(--r-md);background:var(--canvas);color:var(--ink-2);font-size:14px}
+.note svg.i{margin-top:2px;color:var(--ink-3)}
+.note b{color:var(--ink);font-weight:500}
+.note.accent{background:var(--accent-soft);color:#2A3A66}
+.note.accent svg.i{color:var(--accent)}
+
+/* Copilot intake */
+.copilot{border:1px solid var(--line-2);border-radius:var(--r-lg);padding:18px;margin:0 0 34px;background:linear-gradient(180deg,#F7F9FE 0%,#FFFFFF 70%)}
+.copilot .h{display:flex;align-items:center;gap:8px;font-weight:500;margin-bottom:4px}
+.copilot .h svg.i{color:var(--accent)}
+.copilot p{margin:0 0 12px;color:var(--ink-2);font-size:14px}
+.copilot textarea{background:#fff}
+.copilot .row{margin-top:10px}
+.extract{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.extract table{width:100%;border-collapse:collapse;font-size:14px}
+.extract td{padding:8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.extract td:first-child{color:var(--ink-2);width:46%}
+.extract tr:last-child td{border-bottom:0}
+.divider{display:flex;align-items:center;gap:12px;color:var(--ink-3);font-size:13px;margin:0 0 26px}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* buttons */
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border-radius:var(--r-sm);border:1px solid var(--line-2);background:var(--bg);font-size:15px;font-weight:500;color:var(--ink);white-space:nowrap;text-decoration:none;transition:background .15s,border-color .15s}
+.btn:hover{background:var(--canvas)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sm{height:36px;padding:0 12px;font-size:14px}
+.btn.ghost{border-color:transparent;background:none;color:var(--ink-2)}
+.btn.ghost:hover{background:var(--canvas);color:var(--ink)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:36px;padding-top:22px;border-top:1px solid var(--line)}
+
+/* identity */
+.scan{border:1.5px dashed var(--line-2);border-radius:var(--r-lg);padding:28px 20px;text-align:center;background:var(--canvas)}
+.scan .doc{width:170px;height:108px;margin:0 auto 18px;border-radius:10px;background:#fff;border:1px solid var(--line-2);display:grid;place-items:center;color:var(--ink-3);font-size:13px;position:relative;overflow:hidden}
+.scan .doc::before{content:"";position:absolute;left:14px;top:18px;width:34px;height:42px;border-radius:5px;background:var(--canvas)}
+.scan .doc::after{content:"";position:absolute;left:58px;right:16px;top:22px;height:30px;background:repeating-linear-gradient(180deg,var(--line) 0 4px,transparent 4px 12px)}
+.scan .doc span{position:absolute;bottom:12px;left:0;right:0}
+.scan h2{font:500 17px/1.3 var(--font);margin:0 0 4px}
+.scan p{margin:0 0 18px;color:var(--ink-2);font-size:14px}
+.scan .row{justify-content:center}
+.scan.reading .doc::after{animation:scanline 1.1s cubic-bezier(.16,1,.3,1) infinite}
+@keyframes scanline{0%{opacity:.35}50%{opacity:1}100%{opacity:.35}}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink-2);margin:14px 0 0;text-align:left}
+.consent input{margin-top:3px;accent-color:var(--accent);width:16px;height:16px;flex:none}
+.prefill{display:grid;gap:14px}
+.prefill .field>span .tag{margin-left:auto}
+.sub-h{font:500 16px/1.4 var(--font);margin:30px 0 12px}
+
+/* structure table */
+.struct{border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.struct .r{display:flex;align-items:center;gap:12px;min-height:54px;padding:8px 16px;border-bottom:1px solid var(--line)}
+.struct .r:last-child{border-bottom:0}
+.struct .k{flex:1;color:var(--ink-2);font-size:14px}
+.struct .v{font-weight:500;text-align:right}
+.struct .r .btn{height:32px;padding:0 10px;font-size:13px}
+.struct .r.editing{background:var(--canvas)}
+.struct .r .input,.struct .r .select{height:36px;width:auto;min-width:140px}
+.holders{border:1px solid var(--line);border-radius:var(--r-lg)}
+.holder{display:grid;grid-template-columns:minmax(0,1fr) 92px 140px 32px;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
+.holder .who{min-width:0}
+.holder .who b{font-weight:500;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.holder .who small{color:var(--ink-3);font-size:13px}
+.holder .input,.holder .select{height:36px;padding:0 8px}
+.pct{position:relative}
+.pct .input{padding-right:24px;text-align:right}
+.pct span{position:absolute;right:9px;top:50%;transform:translateY(-50%);color:var(--ink-3);font-size:14px}
+.icon-btn{width:32px;height:32px;border:0;background:none;border-radius:var(--r-sm);color:var(--ink-3);display:grid;place-items:center}
+.icon-btn:hover{background:var(--canvas);color:var(--danger)}
+.invite{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--canvas)}
+.invite .input{height:38px}
+.total{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;font-size:14px}
+.total b{font-weight:500}
+.total.ok b{color:var(--ok)}
+.total.bad b{color:var(--danger)}
+details.why{margin-top:10px;font-size:14px;color:var(--ink-2)}
+details.why summary{cursor:pointer;color:var(--accent);width:max-content;list-style:none}
+details.why summary::-webkit-details-marker{display:none}
+details.why p{margin:8px 0 0}
+.money{position:relative}
+.money .input{padding-right:56px}
+.money span{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--ink-3);font-size:14px}
+
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.plan{border:1px solid var(--line-2);border-radius:var(--r-md);padding:14px;text-align:left;background:var(--bg);display:grid;gap:4px;position:relative}
+.plan:hover{border-color:#B9B9C0}
+.plan[aria-checked="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--accent-soft)}
+.plan .pn{font-weight:500;display:flex;align-items:center;gap:6px}
+.plan .pp{font:500 22px/1.2 var(--font);letter-spacing:-.01em}
+.plan .pp small{font:400 13px var(--font);color:var(--ink-2)}
+.plan .rec{position:absolute;top:-10px;right:10px;background:var(--accent);color:#fff;font-size:11px;font-weight:500;padding:2px 8px;border-radius:6px}
+.cmp{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 4px}
+.cmp th,.cmp td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:center}
+.cmp th{font-weight:500;color:var(--ink-2)}
+.cmp th:first-child,.cmp td:first-child{text-align:left;color:var(--ink-2);padding-left:0}
+.cmp .sel{background:var(--accent-soft);color:var(--ink)}
+.cmp th.sel{color:var(--accent-ink)}
+.cmp svg.i{width:16px;height:16px;color:var(--ok);vertical-align:-3px;stroke-width:2.2}
+.cmp .no{color:#A1A1AA}
+.cmp-wrap{overflow-x:auto;margin:0 -4px;padding:0 4px}
+.addon{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}
+.addon:last-child{border-bottom:0}
+.addon input{margin-top:3px;accent-color:var(--accent);width:16px;height:16px}
+.addon .t{flex:1}
+.addon .t b{font-weight:500;display:block}
+.addon .t small{color:var(--ink-2);font-size:13px}
+.terms{font-size:13px;color:var(--ink-2);margin:14px 0 0;padding-left:18px}
+.terms li{margin:3px 0}
+
+/* review */
+.sum{border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.sum section{padding:16px 18px;border-bottom:1px solid var(--line)}
+.sum section:last-child{border-bottom:0}
+.sum .sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.sum h2{font:500 16px/1.4 var(--font);margin:0}
+.kv{display:flex;justify-content:space-between;gap:16px;padding:7px 0;font-size:14px}
+.kv span:first-child{color:var(--ink-2)}
+.kv span:last-child{text-align:right;font-weight:500}
+.sum .pay{background:var(--canvas)}
+.sum .pay .kv{font-size:15px}
+.checks{display:grid;gap:12px;margin:24px 0 0}
+.checks label{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink-2)}
+.checks input{margin-top:3px;accent-color:var(--accent);width:16px;height:16px;flex:none}
+
+/* overlay */
+.scrim{position:fixed;inset:0;background:rgba(16,16,24,.32);display:grid;place-items:center;padding:16px;z-index:50}
+.dialog{background:#fff;border-radius:18px;box-shadow:var(--shadow);width:min(560px,100%);max-height:86vh;overflow:auto;padding:24px}
+.dialog h2{font:500 19px/1.3 var(--font);margin:0 0 6px}
+.dialog .doctext{font-size:14px;color:var(--ink-2);background:var(--canvas);border-radius:var(--r-md);padding:16px;margin:14px 0;line-height:1.6}
+.dialog .doctext b{color:var(--ink);font-weight:500}
+.spinner{width:36px;height:36px;border-radius:50%;border:3px solid var(--accent-soft);border-top-color:var(--accent);animation:spin .8s linear infinite;margin:6px auto 16px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.center{text-align:center}
+
+/* footer */
+.foot{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;align-items:center;padding:16px;border-top:1px solid var(--line);color:var(--ink-3);font-size:13px}
+.foot span{display:inline-flex;gap:6px;align-items:center}
+.foot svg.i{width:15px;height:15px}
+.foot .link-btn{font-size:13px;display:inline-flex;gap:6px;align-items:center;color:var(--accent)}
+.help-pop{position:fixed;right:clamp(12px,3vw,32px);bottom:64px;width:min(360px,calc(100vw - 24px));background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:16px;z-index:40}
+.help-pop h2{font:500 15px/1.3 var(--font);margin:0 0 10px;display:flex;gap:8px;align-items:center}
+.help-pop h2 svg.i{color:var(--accent)}
+.help-pop details{border-top:1px solid var(--line);padding:10px 0;font-size:14px}
+.help-pop summary{cursor:pointer;font-weight:500}
+.help-pop details p{margin:6px 0 0;color:var(--ink-2)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:var(--r-md);font-size:14px;z-index:60;box-shadow:var(--shadow)}
+.sim{color:var(--ink-3);font-size:13px;margin:22px 0 0}
+
+/* the screen arrives once, quickly; nothing else moves */
+.screen{animation:in .42s cubic-bezier(.16,1,.3,1) both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.flash{animation:flash 1.2s cubic-bezier(.16,1,.3,1)}
+@keyframes flash{from{background:#DCE6FB}to{background:transparent}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+@media (max-width:640px){
+  main{padding:26px 16px 32px}
+  .screen h1{font-size:25px}
+  .cats{grid-template-columns:repeat(2,1fr)}
+  .grid2{grid-template-columns:1fr}
+  .plans{grid-template-columns:1fr}
+  .stepper{gap:2px;padding-top:14px}
+  .stepper .lbl{display:none}
+  .stepper [aria-current="step"] .lbl{display:inline}
+  .holder{grid-template-columns:minmax(0,1fr) 84px 32px}
+  .holder .role{grid-column:1/-1}
+  .invite{grid-template-columns:1fr}
+  .struct .r{flex-wrap:wrap}
+
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="logo" viewBox="0 0 210 64">
+      <text x="2" y="42" font-family="Alexandria, sans-serif" font-weight="800" font-size="44" letter-spacing="-1.5"><tspan fill="#062349">Zid</tspan><tspan fill="#2492EE">Step</tspan></text>
+      <path d="M4 60 C 38 58, 70 52, 96 40" fill="none" stroke="#F07433" stroke-width="5" stroke-linecap="round"/>
+      <path d="M90 31 L108 34 L97 48 Z" fill="#F07433"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <a href="launch.html" aria-label="ZidStep Launch"><svg class="logo" viewBox="0 0 210 64" aria-hidden="true"><use href="#logo"/></svg></a>
+  <span class="sp"></span>
+  <button class="link-btn" type="button" id="saveExit"><span class="save-lbl">Save &amp; exit</span><span class="sr"> application</span></button>
+</header>
+
+<nav aria-label="Application steps">
+  <ol class="stepper" id="stepper"></ol>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+</nav>
+
+<main id="main"></main>
+
+<footer class="foot">
+  <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>Secure application · saved as you go</span>
+  <button class="link-btn" type="button" id="helpBtn" aria-expanded="false" aria-controls="helpPop"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>Need help? Ask Copilot</button>
+</footer>
+<div class="help-pop" id="helpPop" role="dialog" aria-label="Help with your application" hidden></div>
+<div id="layer"></div>
+
+<script>
+(() => {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const mad = (n) => Math.round(n).toLocaleString('en-US') + ' MAD';
+  const SVG = (p, extra = '') => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true" ${extra}>${p}</svg>`;
+  const IC = {
+    check: '<path d="m5 12 5 5 9-10"/>',
+    arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    left: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+    spark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/>',
+    doc: '<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h4"/>',
+    upload: '<path d="M12 16V4M7 9l5-5 5 5M5 20h14"/>',
+    camera: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+    trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    pin: '<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+    // activity icons, one stroke family
+    tech: '<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2.5 19h19M10 9l-2 2 2 2M14 9l2 2-2 2"/>',
+    consult: '<path d="M4 5h11v8H8l-4 3z"/><path d="M15 9h5v8l-3-2h-6v-2"/>',
+    ecom: '<path d="M3 4h2.5l2 11h10.5l2-8H6.5"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/>',
+    build: '<path d="M3 20h18M5 20V11l7-5 7 5v9"/><path d="M10 20v-5h4v5"/>',
+    health: '<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/><path d="M12 11v4M10 13h4"/>',
+    agri: '<path d="M12 21V10"/><path d="M12 13c-4 0-6-2.5-6-6 4 0 6 2.5 6 6zM12 10c0-3.5 2-6 6-6 0 3.5-2 6-6 6z"/>',
+    mkt: '<path d="M4 10v4h3l6 4V6l-6 4z"/><path d="M17 9a4 4 0 0 1 0 6"/>',
+    retail: '<path d="M4 9l1.5-5h13L20 9"/><path d="M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 9"/><path d="M5.5 11v9h13v-9"/>',
+    other: '<circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/>'
+  };
+  const ic = (n) => SVG(IC[n]);
+
+  const STEPS = ['Business', 'Identity', 'Company', 'Plan', 'Review'];
+  const CATS = [
+    ['tech', 'Technology'], ['consult', 'Consulting'], ['ecom', 'E-commerce'],
+    ['build', 'Construction'], ['health', 'Healthcare'], ['agri', 'Agriculture'],
+    ['mkt', 'Marketing'], ['retail', 'Retail'], ['other', 'Other']
+  ];
+  const CITIES = ['Casablanca', 'Rabat', 'Marrakech', 'Fès', 'Tanger', 'Agadir', 'Meknès', 'Oujda', 'Kénitra', 'Tétouan', 'Salé', 'Mohammedia', 'El Jadida', 'Nador', 'Béni Mellal', 'Safi', 'Laâyoune', 'Khouribga', 'Settat', 'Essaouira', 'Ifrane', 'Dakhla'];
+  // Prices are the proposed (draft) Launch prices from the plan pages.
+  const PLANS = {
+    essential: { name: 'Essential', price: 300, rows: { phys: '1', virt: '1', inv: '15', store: '2 GB', books: null, legal: null, payroll: null, advisor: false } },
+    plus: { name: 'Plus', price: 599, rows: { phys: '1', virt: '5', inv: '100', store: '10 GB', books: '30 entries/month', legal: 'Quarterly', payroll: null, advisor: false } },
+    premium: { name: 'Premium', price: 999, rows: { phys: '3', virt: '15', inv: 'Unlimited', store: '50 GB', books: '100 entries/month', legal: 'Monthly', payroll: '5 employees', advisor: true } }
+  };
+  const ROWS = [['Company creation', 'all'], ['Business account application', 'all'], ['Physical cards', 'phys'], ['Virtual cards', 'virt'], ['Monthly invoices', 'inv'], ['Storage', 'store'], ['Bookkeeping', 'books'], ['Legal consultation', 'legal'], ['Payroll', 'payroll'], ['Dedicated advisor', 'advisor']];
+  // Sample document values for the sandbox reading. Not a real person.
+  const SAMPLE_ID = { first: 'Youness', last: 'Alaoui', idNo: 'BK000000', dob: '1996-04-12', nationality: 'Moroccan', address: '24 Rue Ibnou Mounir, Maârif, Casablanca' };
+
+  const KEY = 'zs.launchDraft';
+  const blank = () => ({
+    step: 0, maxStep: 0, started: Date.now(),
+    story: '', extracted: null,
+    cat: '', activity: '', nameMode: '', name: '', nameIdeas: [], alone: '', city: '', needsAccounting: false, international: false,
+    idSource: '', consent: false, id: { first: '', last: '', idNo: '', dob: '', nationality: '', address: '' }, email: '', phone: '', residence: 'Morocco',
+    structure: '', structConfirmed: false, holders: [], manager: 'you', signatory: 'you', capital: 10000, office: '', officeAddress: '',
+    plan: '', addons: {},
+    checks: { docs: false, accurate: false, terms: false }
+  });
+  let A;
+  try { A = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || 'null') || {}); } catch (e) { A = blank(); }
+  const planParam = new URLSearchParams(location.search).get('plan');
+  if (planParam && PLANS[planParam] && !A.plan) A.plan = planParam;
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(A)); } catch (e) { /* storage full or blocked: the page still works, it just won't resume */ } };
+
+  const you = () => [A.id.first, A.id.last].filter(Boolean).join(' ') || 'You';
+  const suggestedStructure = () => A.alone === 'alone' ? 'SARL AU' : A.alone === 'partners' ? 'SARL' : '';
+  const structure = () => A.structure || suggestedStructure() || 'To be advised';
+  const ensureHolders = () => {
+    const me = { id: 'me', name: you(), email: A.email, pct: 100, role: 'Manager', me: true };
+    if (!A.holders.length) A.holders = [me];
+    const h = A.holders.find((x) => x.me); if (h) { h.name = you(); h.email = A.email; }
+    if (A.alone === 'alone') { A.holders = [Object.assign(A.holders.find((x) => x.me) || me, { pct: 100 })]; }
+  };
+  const totalPct = () => A.holders.reduce((s, h) => s + (+h.pct || 0), 0);
+  const recommended = () => (A.needsAccounting ? 'plus' : A.alone === 'partners' && A.holders.length > 2 ? 'premium' : 'plus');
+  const companyName = () => A.nameMode === 'later' || !A.name ? 'To be decided' : A.name;
+
+  /* ---------- Copilot intake: a plain-language description becomes answers ---------- */
+  const ACT_WORDS = [
+    [/market|communica|agence|agency|brand|social media|seo|publicit/i, 'mkt', 'Digital marketing'],
+    [/software|web|app|develop|tech|it |saas|digital product|informati/i, 'tech', 'Software and web development'],
+    [/consult|conseil|advis/i, 'consult', 'Consulting'],
+    [/e-?commerce|online shop|boutique en ligne|sell online/i, 'ecom', 'Online retail'],
+    [/construct|btp|renovat|building|bâtiment/i, 'build', 'Construction and renovation'],
+    [/health|pharma|medical|clinic|santé|dental/i, 'health', 'Health and medical supplies'],
+    [/farm|agri|olive|argan|crop/i, 'agri', 'Agriculture'],
+    [/shop|store|retail|magasin|commerce/i, 'retail', 'Retail shop']
+  ];
+  function extract(text) {
+    const t = ' ' + text.toLowerCase() + ' ';
+    const out = {};
+    const act = ACT_WORDS.find(([re]) => re.test(t)); if (act) { out.cat = act[1]; out.activity = act[2]; }
+    const city = CITIES.find((c) => t.includes(c.toLowerCase()) || t.includes(c.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')));
+    if (city) out.city = city;
+    if (/\b(partner|partners|associé|associés|co-?founder|with my (brother|sister|friend|wife|husband))\b/i.test(t)) out.alone = 'partners';
+    else if (/\b(alone|by myself|on my own|solo|seul|just me)\b/i.test(t)) out.alone = 'alone';
+    if (/accounting|accountant|bookkeep|tax|comptab|fiscal/i.test(t)) out.needsAccounting = true;
+    if (/international|abroad|foreign|export|clients? (in|from) (europe|france|usa)/i.test(t)) out.international = true;
+    return out;
+  }
+  const NAME_PARTS = { mkt: ['Studio', 'Media', 'Agency'], tech: ['Labs', 'Digital', 'Systems'], consult: ['Conseil', 'Advisory', 'Partners'], ecom: ['Store', 'Market', 'Shop'], build: ['Bâtiment', 'Construction', 'Works'], health: ['Santé', 'Care', 'Medical'], agri: ['Agro', 'Terroir', 'Farms'], retail: ['Store', 'Corner', 'Shop'], other: ['Group', 'Services', 'Co'] };
+  const ROOTS = ['Atlas', 'Zellige', 'Nour', 'Amane', 'Oasis', 'Medina', 'Sahel', 'Riad'];
+  function nameIdeas() {
+    const parts = NAME_PARTS[A.cat || 'other'];
+    const seed = (A.activity + A.city).length;
+    return [0, 1, 2].map((i) => ROOTS[(seed + i * 3) % ROOTS.length] + ' ' + parts[i % parts.length]);
+  }
+
+  /* ---------- render ---------- */
+  function render(focusId) {
+    const s = A.step;
+    $('#stepper').innerHTML = STEPS.map((l, i) => {
+      const state = i < s ? 'done' : '';
+      const can = i <= A.maxStep && i !== s;
+      return `<li><button type="button" class="${state}" data-go="${i}" ${i === s ? 'aria-current="step"' : ''} ${can ? '' : 'disabled'}><span class="n">${i < s ? ic('check') : i + 1}</span><span class="lbl">${l}</span><span class="sr">${i < s ? ', done' : ''}</span></button></li>`;
+    }).join('');
+    $('#bar').style.width = ((s + 1) / STEPS.length * 100) + '%';
+    $('#main').innerHTML = `<div class="screen">${[s1, s2, s3, s4, s5][s]()}</div>`;
+    bind[s]();
+    document.title = `${STEPS[s]} · Start my company · ZidStep`;
+    if (focusId) { const f = document.getElementById(focusId); if (f) f.focus(); }
+  }
+  function go(step) {
+    A.step = step; A.maxStep = Math.max(A.maxStep, step); save(); render();
+    window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    const h = $('#main h1'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+  }
+  const nav = (backLabel, nextLabel, nextOk, nextId = 'next') => `<div class="nav">${backLabel ? `<button class="btn ghost" type="button" id="back">${ic('left')}${backLabel}</button>` : '<span></span>'}<button class="btn primary" type="button" id="${nextId}" ${nextOk ? '' : 'disabled'}>${nextLabel}${ic('arrow')}</button></div>`;
+  const radio = (group, val, cur, label, small = '') => `<button type="button" class="opt" role="radio" aria-checked="${cur === val}" data-${group}="${val}"><span class="radio-dot"></span><span class="t"><span>${label}</span>${small ? `<small>${small}</small>` : ''}</span></button>`;
+  function toast(m) { let t = $('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.append(t); } t.textContent = m; clearTimeout(toast.t); toast.t = setTimeout(() => t.remove(), 2600); }
+
+  /* ---------- 01 Business ---------- */
+  const s1ok = () => A.cat && A.alone && A.city.trim() && A.nameMode && (A.nameMode !== 'have' || A.name.trim()) && (A.nameMode !== 'help' || A.name);
+  function s1() {
+    const ex = A.extracted;
+    const exRows = ex ? [
+      ['Activity', ex.activity], ['City', ex.city], ['Shareholders', ex.alone ? (ex.alone === 'alone' ? '1 (just you)' : 'You and partners') : ''],
+      ['Suggested legal structure', ex.alone ? (ex.alone === 'alone' ? 'SARL AU' : 'SARL') : ''], ['Accounting help', ex.needsAccounting ? 'Needed' : ''],
+      ['International clients', ex.international ? 'Yes' : ''], ['Suggested plan', ex.needsAccounting ? 'Launch Plus' : '']
+    ].filter((r) => r[1]) : [];
+    const sug = suggestedStructure();
+    return `<h1>Let's bring your idea to life.</h1>
+    <p class="lede">A few questions so we can shape your company creation around you.</p>
+    <section class="copilot" aria-labelledby="cpH">
+      <div class="h" id="cpH">${ic('spark')}Describe your business in your own words</div>
+      <p>Copilot fills in the questions below. You can change every answer.</p>
+      <label class="sr" for="story">Your business in a few sentences</label>
+      <textarea class="input" id="story" rows="3" placeholder="e.g. I want to open a digital marketing agency in Casablanca. I'm starting alone, I work with international clients and I need help with accounting and taxes.">${esc(A.story)}</textarea>
+      <div class="row"><button class="btn sm" type="button" id="fill" ${A.story.trim().length > 12 ? '' : 'disabled'}>${ic('spark')}Fill in for me</button><span class="hint" id="fillMsg" style="margin:0" aria-live="polite"></span></div>
+      ${exRows.length ? `<div class="extract" aria-live="polite"><table><caption class="sr">What Copilot understood</caption>${exRows.map(([k, v]) => `<tr><td>${k}</td><td>${esc(v)} <span class="tag ai">${ic('spark')}Suggested</span></td></tr>`).join('')}</table></div>` : ''}
+    </section>
+    <div class="divider">or answer directly</div>
+
+    <fieldset class="q"><legend>What will your company do?</legend>
+      <div class="cats" role="group" aria-label="Activity category">${CATS.map(([k, l]) => `<button type="button" class="opt" aria-pressed="${A.cat === k}" data-cat="${k}">${ic(k)}<span>${l}</span></button>`).join('')}</div>
+      <label class="field reveal"><span>In your own words <span class="tag gray">Optional</span></span><input class="input" id="activity" value="${esc(A.activity)}" placeholder="e.g. Branding and social media for restaurants" autocomplete="off"></label>
+    </fieldset>
+
+    <fieldset class="q"><legend>Do you have a company name?</legend>
+      <div class="stack" role="radiogroup" aria-label="Company name">${radio('name', 'have', A.nameMode, 'I already have a name')}${radio('name', 'help', A.nameMode, 'Help me find a name', 'Copilot suggests names from your activity')}${radio('name', 'later', A.nameMode, "I'll decide later", 'You can add it before the name check')}</div>
+      ${A.nameMode === 'have' ? `<label class="field reveal"><span>Company name</span><input class="input" id="nameIn" value="${esc(A.name)}" placeholder="e.g. Atlas Studio" autocomplete="organization"></label>` : ''}
+      ${A.nameMode === 'help' ? `<div class="reveal"><div class="stack" role="radiogroup" aria-label="Name suggestions">${(A.nameIdeas.length ? A.nameIdeas : nameIdeas()).map((n) => radio('pick', n, A.name, esc(n))).join('')}</div>
+        <p class="note" style="margin-top:12px">${ic('info')}<span><b>These are suggestions, not reserved names.</b> Availability is confirmed only by the official name check (OMPIC negative certificate), which our legal partner runs after you apply.</span></p></div>` : ''}
+    </fieldset>
+
+    <fieldset class="q"><legend>Are you starting alone?</legend>
+      <div class="cats" style="grid-template-columns:repeat(3,1fr)" role="radiogroup" aria-label="Founders">${radio('alone', 'alone', A.alone, 'Just me')}${radio('alone', 'partners', A.alone, 'With partners')}${radio('alone', 'unsure', A.alone, 'Not sure yet')}</div>
+      ${A.alone ? `<p class="note accent reveal" id="structNote">${ic('info')}<span>${sug ? `Suggested structure: <b>${sug}</b>. A first suggestion only, reviewed with you by our legal partner.` : 'No problem. A formation advisor will help you choose the right structure before anything is filed.'}</span></p>` : ''}
+    </fieldset>
+
+    <fieldset class="q"><legend><label for="city">Where will your company operate?</label></legend>
+      <div style="position:relative">
+        <input class="input" id="city" role="combobox" aria-expanded="false" aria-controls="cityList" aria-autocomplete="list" autocomplete="off" value="${esc(A.city)}" placeholder="Start typing a city">
+        <ul id="cityList" role="listbox" hidden style="position:absolute;z-index:5;left:0;right:0;top:48px;margin:0;padding:6px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);max-height:240px;overflow:auto"></ul>
+      </div>
+    </fieldset>
+    ${nav('', 'Continue', s1ok())}`;
+  }
+  function refreshNext(ok) { const n = $('#next'); if (n) n.disabled = !ok; }
+  const bind = [];
+  bind[0] = () => {
+    const story = $('#story');
+    story.oninput = () => { A.story = story.value; $('#fill').disabled = A.story.trim().length <= 12; save(); };
+    $('#fill').onclick = () => {
+      const ex = extract(A.story);
+      if (!Object.keys(ex).length) { $('#fillMsg').textContent = "I couldn't pick out the details. Add your activity and city, or answer below."; return; }
+      A.extracted = ex;
+      Object.assign(A, { cat: ex.cat || A.cat, activity: ex.activity || A.activity, city: ex.city || A.city, alone: ex.alone || A.alone, needsAccounting: !!ex.needsAccounting || A.needsAccounting, international: !!ex.international || A.international });
+      A.nameIdeas = []; save(); render();
+      $$('.cats .opt[aria-pressed="true"], #city, #structNote').forEach((el) => el.classList.add('flash'));
+    };
+    $$('[data-cat]').forEach((b) => b.onclick = () => { A.cat = b.dataset.cat; A.nameIdeas = []; save(); render(); });
+    const act = $('#activity'); act.oninput = () => { A.activity = act.value; save(); };
+    $$('[data-name]').forEach((b) => b.onclick = () => {
+      A.nameMode = b.dataset.name;
+      if (A.nameMode === 'help') { A.nameIdeas = nameIdeas(); if (!A.nameIdeas.includes(A.name)) A.name = ''; }
+      if (A.nameMode === 'later') A.name = '';
+      save(); render(A.nameMode === 'have' ? 'nameIn' : null);
+    });
+    const ni = $('#nameIn'); if (ni) ni.oninput = () => { A.name = ni.value; save(); refreshNext(s1ok()); };
+    $$('[data-pick]').forEach((b) => b.onclick = () => { A.name = b.dataset.pick; save(); render(); });
+    $$('[data-alone]').forEach((b) => b.onclick = () => { A.alone = b.dataset.alone; A.structure = ''; A.structConfirmed = false; if (A.alone === 'alone') A.holders = A.holders.filter((h) => h.me); save(); render(); });
+    // city combobox
+    const city = $('#city'), list = $('#cityList'); let active = -1, items = [];
+    const close = () => { list.hidden = true; city.setAttribute('aria-expanded', 'false'); city.removeAttribute('aria-activedescendant'); active = -1; };
+    const pick = (c) => { A.city = c; city.value = c; save(); close(); refreshNext(s1ok()); };
+    const open = () => {
+      const q = city.value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+      items = CITIES.filter((c) => c.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').startsWith(q)).slice(0, 8);
+      if (!q || !items.length) return close();
+      list.innerHTML = items.map((c, i) => `<li role="option" id="city-${i}" aria-selected="${i === active}" data-city="${esc(c)}" style="padding:9px 10px;border-radius:8px;cursor:pointer;display:flex;gap:8px;align-items:center;${i === active ? 'background:var(--accent-soft)' : ''}">${ic('pin')}${esc(c)}</li>`).join('');
+      list.hidden = false; city.setAttribute('aria-expanded', 'true');
+      if (active >= 0) city.setAttribute('aria-activedescendant', 'city-' + active);
+      $$('[data-city]', list).forEach((li) => li.onmousedown = (e) => { e.preventDefault(); pick(li.dataset.city); });
+    };
+    city.oninput = () => { A.city = city.value; active = -1; save(); open(); refreshNext(s1ok()); };
+    city.onkeydown = (e) => {
+      if (list.hidden && e.key !== 'ArrowDown') return;
+      if (e.key === 'ArrowDown') { e.preventDefault(); if (list.hidden) { open(); return; } active = Math.min(items.length - 1, active + 1); open(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); active = Math.max(0, active - 1); open(); }
+      else if (e.key === 'Enter' && active >= 0) { e.preventDefault(); pick(items[active]); }
+      else if (e.key === 'Escape') close();
+    };
+    city.onblur = () => setTimeout(close, 100);
+    $('#next').onclick = () => { ensureHolders(); go(1); };
+  };
+
+  /* ---------- 02 Identity ---------- */
+  const emailOk = () => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(A.email);
+  const phoneOk = () => /^(\+212|0)\s?[5-7](\s?\d){8}$/.test(A.phone.trim());
+  const idFields = [['first', 'First name', 'given-name'], ['last', 'Last name', 'family-name'], ['idNo', 'Identity document number', 'off'], ['dob', 'Date of birth', 'bday'], ['nationality', 'Nationality', 'off'], ['address', 'Address', 'street-address']];
+  const s2ok = () => A.idSource && idFields.every(([k]) => String(A.id[k]).trim()) && emailOk() && phoneOk() && A.residence;
+  function s2() {
+    const fromDoc = A.idSource === 'doc';
+    return `<h1>Let's get to know you.</h1>
+    <p class="lede">Scan your ID and we fill in your details. You only confirm them and add what's missing.</p>
+    ${!A.idSource ? `<div class="scan" id="scan">
+      <div class="doc" aria-hidden="true"><span>CIN / Passport</span></div>
+      <h2>Scan your ID card</h2>
+      <p>Moroccan CIN or passport. A clear photo of the front is enough.</p>
+      <div class="row">
+        <label class="btn primary" for="upFile">${ic('upload')}Upload a document</label><input class="sr" type="file" id="upFile" accept="image/*,application/pdf">
+        <label class="btn" for="camFile">${ic('camera')}Use my camera</label><input class="sr" type="file" id="camFile" accept="image/*" capture="environment">
+      </div>
+      <label class="consent"><input type="checkbox" id="consent" ${A.consent ? 'checked' : ''}><span>I agree that ZidStep reads my document to fill in this form. I check every field before continuing.</span></label>
+      <p class="err" id="scanErr" hidden></p>
+      <p style="margin:16px 0 0"><button class="link-btn" type="button" id="manual" style="color:var(--accent)">Enter details manually</button> · <button class="link-btn" type="button" id="sample" style="color:var(--accent)">Use a sample ID</button></p>
+    </div>` : `
+    <div class="row" style="justify-content:space-between;margin-bottom:14px"><span class="${fromDoc ? 'tag doc' : 'tag gray'}">${fromDoc ? ic('check') + 'Read from your document' : 'Entered manually'}</span><button class="btn sm ghost" type="button" id="rescan">${fromDoc ? 'Scan again' : 'Scan a document instead'}</button></div>
+    <div class="prefill">
+      <div class="grid2">${idFields.slice(0, 2).map(fieldHtml).join('')}</div>
+      <div class="grid2">${idFields.slice(2, 4).map(fieldHtml).join('')}</div>
+      ${idFields.slice(4).map(fieldHtml).join('')}
+    </div>
+    <h2 class="sub-h">How we reach you</h2>
+    <div class="prefill">
+      <div class="grid2">
+        <label class="field"><span>Email</span><input class="input" id="email" type="email" autocomplete="email" value="${esc(A.email)}" placeholder="name@example.com"></label>
+        <label class="field"><span>Phone number</span><input class="input num" id="phone" type="tel" autocomplete="tel" value="${esc(A.phone)}" placeholder="06 12 34 56 78"></label>
+      </div>
+      <p class="err" id="contactErr" hidden></p>
+      <label class="field"><span>Country of residence</span><select class="input select" id="residence">${['Morocco', 'France', 'Spain', 'Belgium', 'Canada', 'United States', 'United Kingdom', 'Other country'].map((c) => `<option ${A.residence === c ? 'selected' : ''}>${c}</option>`).join('')}</select></label>
+      ${A.residence !== 'Morocco' ? `<p class="note">${ic('info')}<span>Founders living abroad can create a Moroccan company. Our legal partner will tell you which extra documents apply to your situation.</span></p>` : ''}
+    </div>`}
+    ${nav('Back', 'Confirm my information', s2ok())}
+    <p class="sim">Sandbox: document reading is simulated and no file leaves your device.</p>`;
+  }
+  function fieldHtml([k, l, ac]) {
+    const type = k === 'dob' ? 'date' : 'text';
+    return `<label class="field"><span>${l}${A.idSource === 'doc' && A.id[k] ? ' <span class="tag doc">From your ID</span>' : ''}</span><input class="input" data-id="${k}" type="${type}" autocomplete="${ac}" value="${esc(A.id[k])}"></label>`;
+  }
+  function readDocument() {
+    const scan = $('#scan');
+    if (!$('#consent').checked) { const e = $('#scanErr'); e.hidden = false; e.textContent = 'Tick the box to let ZidStep read your document, or enter your details manually.'; return; }
+    scan.classList.add('reading');
+    scan.querySelector('h2').textContent = 'Reading your document…';
+    scan.querySelector('p').textContent = 'This takes a couple of seconds.';
+    $$('.scan .btn, .scan .link-btn').forEach((b) => { b.setAttribute('aria-disabled', 'true'); b.style.pointerEvents = 'none'; b.style.opacity = '.5'; });
+    setTimeout(() => { A.idSource = 'doc'; A.consent = true; A.id = Object.assign({}, SAMPLE_ID); save(); render('email'); toast('Details filled in from your document. Check each one.'); }, 1300);
+  }
+  bind[1] = () => {
+    $('#back').onclick = () => go(0);
+    if (!A.idSource) {
+      $('#consent').onchange = (e) => { A.consent = e.target.checked; $('#scanErr').hidden = true; save(); };
+      ['upFile', 'camFile'].forEach((id) => $('#' + id).onchange = (e) => { if (e.target.files.length) readDocument(); });
+      $('#sample').onclick = () => { $('#consent').checked = true; readDocument(); };
+      $('#manual').onclick = () => { A.idSource = 'manual'; save(); render(); $('[data-id="first"]').focus(); };
+      return;
+    }
+    $('#rescan').onclick = () => { A.idSource = ''; A.id = blank().id; save(); render(); };
+    $$('[data-id]').forEach((inp) => inp.oninput = () => { A.id[inp.dataset.id] = inp.value; save(); refreshNext(s2ok()); });
+    const em = $('#email'), ph = $('#phone'), err = $('#contactErr');
+    const check = (show) => {
+      const msgs = [];
+      if (A.email && !emailOk()) msgs.push('Check the email address, e.g. name@example.com.');
+      if (A.phone && !phoneOk()) msgs.push('Enter a Moroccan number, e.g. 06 12 34 56 78 or +212 6 12 34 56 78.');
+      em.setAttribute('aria-invalid', String(!!A.email && !emailOk())); ph.setAttribute('aria-invalid', String(!!A.phone && !phoneOk()));
+      if (show) { err.hidden = !msgs.length; err.textContent = msgs.join(' '); }
+      refreshNext(s2ok());
+    };
+    em.oninput = () => { A.email = em.value.trim(); save(); check(false); };
+    ph.oninput = () => { A.phone = ph.value; save(); check(false); };
+    em.onblur = ph.onblur = () => check(true);
+    $('#residence').onchange = (e) => { A.residence = e.target.value; save(); render(); };
+    $('#next').onclick = () => { ensureHolders(); go(2); };
+  };
+
+  /* ---------- 03 Company ---------- */
+  const s3ok = () => {
+    const holdersOk = A.alone !== 'partners' || (A.holders.length >= 2 && totalPct() === 100);
+    const officeOk = A.office && (A.office !== 'own' || A.officeAddress.trim());
+    return holdersOk && officeOk && A.capital > 0 && (A.alone === 'partners' || A.structConfirmed);
+  };
+  let editing = '';
+  function s3() {
+    const solo = A.alone !== 'partners';
+    const pct = totalPct();
+    const managers = A.holders.filter((h) => h.role === 'Manager').map((h) => h.me ? 'You' : h.name);
+    const structRow = (k, label, value, editor) => `<div class="r ${editing === k ? 'editing' : ''}"><span class="k">${label}</span>${editing === k ? editor : `<span class="v">${value}</span>`}${editor ? `<button class="btn ghost" type="button" data-edit="${k}">${editing === k ? 'Done' : 'Edit'}</button>` : ''}</div>`;
+    return `<h1>Let's organise your company.</h1>
+    <p class="lede">We've prepared your structure from your answers. Check it, change what you need, and confirm.</p>
+
+    <fieldset class="q"><legend>Company structure</legend>
+      <div class="struct">
+        ${structRow('structure', 'Legal structure', esc(structure()), `<select class="input select" id="edStructure" aria-label="Legal structure">${['SARL AU', 'SARL', 'To be advised'].map((o) => `<option ${structure() === o ? 'selected' : ''}>${o}</option>`).join('')}</select>`)}
+        ${solo ? `
+        ${structRow('h', 'Shareholders', '1 · You', '')}
+        ${structRow('o', 'Ownership', '100%', '')}
+        ${structRow('manager', 'Company manager', A.manager === 'you' ? 'You' : 'Appointed manager', `<select class="input select" id="edManager" aria-label="Company manager"><option value="you" ${A.manager === 'you' ? 'selected' : ''}>You</option><option value="other" ${A.manager === 'other' ? 'selected' : ''}>Someone else (advisor will follow up)</option></select>`)}
+        ${structRow('signatory', 'Bank signatory', A.signatory === 'you' ? 'You' : 'Manager and you', `<select class="input select" id="edSignatory" aria-label="Bank signatory"><option value="you" ${A.signatory === 'you' ? 'selected' : ''}>You</option><option value="both" ${A.signatory === 'both' ? 'selected' : ''}>Manager and you</option></select>`)}` : `
+        ${structRow('m', 'Managers', esc(managers.join(', ') || 'None yet'), '')}
+        ${structRow('s', 'Bank signatories', 'Same as managers', '')}`}
+      </div>
+      ${solo ? `<label class="consent" style="margin-top:12px"><input type="checkbox" id="structOk" ${A.structConfirmed ? 'checked' : ''}><span>I confirm this structure. Our legal partner reviews it with me before anything is filed.</span></label>` : ''}
+    </fieldset>
+
+    ${!solo ? `<fieldset class="q"><legend>Shareholders</legend>
+      <p class="hint">Each partner gets a secure link to add their own ID. You don't need their details now.</p>
+      <div class="holders">
+        ${A.holders.map((h, i) => `<div class="holder"><div class="who"><b>${esc(h.me ? you() : h.name)}</b><small>${h.me ? 'You' : esc(h.email) + ' · invite on submit'}</small></div>
+          <label class="pct"><span class="sr">Share for ${esc(h.name)}</span><input class="input num" type="number" min="0" max="100" inputmode="numeric" data-pct="${i}" value="${h.pct}"><span>%</span></label>
+          <label class="role"><span class="sr">Role for ${esc(h.name)}</span><select class="input select" data-role="${i}">${['Manager', 'Shareholder'].map((r) => `<option ${h.role === r ? 'selected' : ''}>${r}</option>`).join('')}</select></label>
+          ${h.me ? '<span></span>' : `<button class="icon-btn" type="button" data-rm="${i}" aria-label="Remove ${esc(h.name)}">${ic('trash')}</button>`}</div>`).join('')}
+        <form class="invite" id="inviteForm" novalidate><input class="input" id="invName" placeholder="Partner's full name" autocomplete="off" aria-label="Partner's full name"><input class="input" id="invEmail" type="email" placeholder="Partner's email" autocomplete="off" aria-label="Partner's email"><button class="btn sm" type="submit">${ic('plus')}Invite</button></form>
+        <div class="total ${pct === 100 ? 'ok' : 'bad'}" aria-live="polite"><span>Total ownership</span><b class="num">${pct}%${pct === 100 ? ' ✓' : ` · ${pct < 100 ? 100 - pct + '% left to assign' : pct - 100 + '% over'}`}</b></div>
+      </div>
+      <p class="err" id="invErr" hidden></p>
+      ${A.holders.length < 2 ? '<p class="hint" style="margin-top:10px">Invite at least one partner, or go back and choose "Just me".</p>' : ''}
+    </fieldset>` : ''}
+
+    <fieldset class="q"><legend><label for="capital">How much capital would you like to contribute?</label></legend>
+      <div class="money"><input class="input num" id="capital" type="number" min="1" step="1000" inputmode="numeric" value="${A.capital || ''}"><span>MAD</span></div>
+      <details class="why"><summary>What is share capital?</summary><p>It's the money the shareholders put into the company when it's created. It's deposited in a blocked account and released once the company is registered. The right amount depends on your activity; our legal partner can advise you before you sign.</p></details>
+    </fieldset>
+
+    <fieldset class="q"><legend>Where will your company be registered?</legend>
+      <div class="stack" role="radiogroup" aria-label="Registered office">
+        ${radio('office', 'own', A.office, 'I already have a business address', 'We ask for a lease or property title after you apply')}
+        ${radio('office', 'domiciliation', A.office, 'I need a domiciliation service', 'A partner address for your registered office, added in the next step')}
+        ${radio('office', 'help', A.office, 'I need help deciding', 'An advisor talks it through with you')}
+      </div>
+      ${A.office === 'own' ? `<label class="field reveal"><span>Business address</span><input class="input" id="officeAddress" autocomplete="street-address" value="${esc(A.officeAddress)}" placeholder="Street, district, city"></label>` : ''}
+    </fieldset>
+    ${nav('Back', 'Continue', s3ok())}`;
+  }
+  bind[2] = () => {
+    $('#back').onclick = () => { editing = ''; go(1); };
+    $$('[data-edit]').forEach((b) => b.onclick = () => {
+      const k = b.dataset.edit;
+      if (editing === k) {
+        if (k === 'structure') A.structure = $('#edStructure').value;
+        if (k === 'manager') A.manager = $('#edManager').value;
+        if (k === 'signatory') A.signatory = $('#edSignatory').value;
+        editing = ''; A.structConfirmed = false; save(); render();
+      } else { editing = k; render(); const f = $('.struct .editing select'); if (f) f.focus(); }
+    });
+    const so = $('#structOk'); if (so) so.onchange = () => { A.structConfirmed = so.checked; save(); refreshNext(s3ok()); };
+    $$('[data-pct]').forEach((inp) => inp.oninput = () => {
+      A.holders[+inp.dataset.pct].pct = Math.max(0, Math.min(100, Math.round(+inp.value || 0))); save();
+      const t = $('.total'), p = totalPct();
+      t.className = 'total ' + (p === 100 ? 'ok' : 'bad');
+      t.querySelector('b').textContent = p + '%' + (p === 100 ? ' ✓' : ` · ${p < 100 ? 100 - p + '% left to assign' : p - 100 + '% over'}`);
+      refreshNext(s3ok());
+    });
+    $$('[data-role]').forEach((s) => s.onchange = () => { A.holders[+s.dataset.role].role = s.value; save(); render(); });
+    $$('[data-rm]').forEach((b) => b.onclick = () => { A.holders.splice(+b.dataset.rm, 1); save(); render(); });
+    const inv = $('#inviteForm');
+    if (inv) inv.onsubmit = (e) => {
+      e.preventDefault();
+      const n = $('#invName').value.trim(), em = $('#invEmail').value.trim(), err = $('#invErr');
+      if (!n || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { err.hidden = false; err.textContent = 'Add the partner\'s full name and a valid email address so we can send the invitation.'; return; }
+      const left = Math.max(0, 100 - totalPct());
+      A.holders.push({ id: 'p' + Date.now(), name: n, email: em, pct: left, role: 'Shareholder' });
+      save(); render('invName'); toast(`${n} will get a secure invitation when you submit`);
+    };
+    const cap = $('#capital'); cap.oninput = () => { A.capital = Math.max(0, Math.round(+cap.value || 0)); save(); refreshNext(s3ok()); };
+    $$('[data-office]').forEach((b) => b.onclick = () => { A.office = b.dataset.office; if (A.office === 'domiciliation') A.addons.domiciliation = true; save(); render(A.office === 'own' ? 'officeAddress' : null); });
+    const oa = $('#officeAddress'); if (oa) oa.oninput = () => { A.officeAddress = oa.value; save(); refreshNext(s3ok()); };
+    $('#next').onclick = () => { editing = ''; if (!A.plan) A.plan = recommended(); go(3); };
+  };
+
+  /* ---------- 04 Plan ---------- */
+  const ADDONS = [
+    ['domiciliation', 'Business domiciliation', 'Registered office address with a domiciliation partner. Quoted separately.', () => A.office === 'domiciliation' || A.office === 'help', () => false],
+    ['accounting', 'Extra accounting help', 'More bookkeeping entries or year-end support from a partner accountant. Quoted separately.', () => true, () => A.plan === 'premium'],
+    ['legal', 'Extra legal help', 'Additional consultations with the formation partner. Quoted separately.', () => true, () => false]
+  ];
+  function s4() {
+    const rec = recommended();
+    const cell = (p, key) => {
+      if (key === 'all') return ic('check');
+      const v = PLANS[p].rows[key];
+      if (v === true) return ic('check');
+      if (!v) return '<span class="no" aria-label="Not included">—</span>';
+      return esc(v);
+    };
+    return `<h1>Choose the support you need.</h1>
+    <p class="lede">Every Launch plan includes company creation and your business account application.</p>
+    ${A.needsAccounting ? `<p class="note accent" style="margin-bottom:18px">${ic('spark')}<span><b>ZidStep recommends Launch Plus.</b> You said you need help with accounting: Plus includes bookkeeping, standard tax filings and a legal consultation every quarter.</span></p>` : ''}
+    <div class="plans" role="radiogroup" aria-label="Launch plan">${Object.entries(PLANS).map(([k, p]) => `<button type="button" class="plan" role="radio" aria-checked="${A.plan === k}" data-plan="${k}">${k === rec ? '<span class="rec">Recommended</span>' : ''}<span class="pn">Launch ${p.name}</span><span class="pp num">${p.price} MAD<small> / month</small></span><small class="num" style="color:var(--ink-2)">${mad(p.price * 12)} over 12 months</small></button>`).join('')}</div>
+    <p class="hint" style="margin:0 0 14px">Proposed prices, not final. 12-month commitment.</p>
+    <div class="cmp-wrap"><table class="cmp"><caption class="sr">What each plan includes</caption><thead><tr><th scope="col"><span class="sr">Feature</span></th>${Object.entries(PLANS).map(([k, p]) => `<th scope="col" class="${A.plan === k ? 'sel' : ''}">${p.name}</th>`).join('')}</tr></thead>
+      <tbody>${ROWS.map(([l, key]) => `<tr><td>${l}</td>${Object.keys(PLANS).map((k) => `<td class="${A.plan === k ? 'sel' : ''}">${cell(k, key)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+
+    <fieldset class="q" style="margin-top:30px"><legend>Additional services</legend>
+      <div>${ADDONS.filter((a) => a[3]()).map(([k, l, d, , incl]) => `<label class="addon"><input type="checkbox" data-addon="${k}" ${incl() ? 'disabled checked' : A.addons[k] ? 'checked' : ''}><span class="t"><b>${l} ${incl() ? '<span class="tag doc">Included in Premium</span>' : ''}</b><small>${d}</small></span></label>`).join('')}</div>
+      <ul class="terms"><li>Your plan runs for 12 months from the date your company is registered.</li><li>Government fees and registration charges are billed separately, at cost.</li><li>Legal and accounting services are provided by qualified partners under their own professional conditions.</li><li>Card issuance and the business account depend on the partner bank's approval.</li></ul>
+    </fieldset>
+    ${nav('Back', 'Review my application', !!A.plan)}`;
+  }
+  bind[3] = () => {
+    $('#back').onclick = () => go(2);
+    $$('[data-plan]').forEach((b) => b.onclick = () => { A.plan = b.dataset.plan; save(); render(); $(`[data-plan="${A.plan}"]`).focus(); });
+    $$('[data-addon]').forEach((c) => c.onchange = () => { A.addons[c.dataset.addon] = c.checked; save(); });
+    $('#next').onclick = () => go(4);
+  };
+
+  /* ---------- 05 Review ---------- */
+  const officeLabel = () => ({ own: A.officeAddress || 'Own address', domiciliation: 'Domiciliation partner', help: 'Advisor to help decide' }[A.office] || '—');
+  function s5() {
+    const p = PLANS[A.plan];
+    const cat = (CATS.find((c) => c[0] === A.cat) || [, ''])[1];
+    const addons = ADDONS.filter((a) => a[3]() && (A.addons[a[0]] && !a[4]())).map((a) => a[1]);
+    const okAll = A.checks.docs && A.checks.accurate && A.checks.terms;
+    const shareholders = A.holders.map((h) => `${esc(h.me ? you() : h.name)} · ${h.pct}%`).join('<br>');
+    const managers = A.alone === 'partners' ? A.holders.filter((h) => h.role === 'Manager').map((h) => esc(h.me ? you() : h.name)).join(', ') : (A.manager === 'you' ? esc(you()) : 'Appointed manager');
+    return `<h1>You're ready to take the first step.</h1>
+    <p class="lede">Check your application. Anything can still be changed.</p>
+    <div class="sum">
+      <section><div class="sh"><h2>Your company</h2><button class="btn sm ghost" type="button" data-to="0">Edit</button></div>
+        <div class="kv"><span>Company name</span><span>${esc(companyName())}</span></div>
+        <div class="kv"><span>Legal structure</span><span>${esc(structure())}</span></div>
+        <div class="kv"><span>Activity</span><span>${esc(A.activity || cat)}</span></div>
+        <div class="kv"><span>City</span><span>${esc(A.city)}</span></div>
+        <div class="kv"><span>Capital</span><span class="num">${mad(A.capital)}</span></div>
+        <div class="kv"><span>Registered office</span><span>${esc(officeLabel())}</span></div>
+      </section>
+      <section><div class="sh"><h2>You</h2><button class="btn sm ghost" type="button" data-to="1">Edit</button></div>
+        <div class="kv"><span>Name</span><span>${esc(you())}</span></div>
+        <div class="kv"><span>Identity document</span><span class="num">${esc(A.id.idNo)}</span></div>
+        <div class="kv"><span>Contact</span><span>${esc(A.email)}<br>${esc(A.phone)}</span></div>
+      </section>
+      <section><div class="sh"><h2>Management</h2><button class="btn sm ghost" type="button" data-to="2">Edit</button></div>
+        <div class="kv"><span>${A.holders.length > 1 ? 'Shareholders' : 'Shareholder'}</span><span>${shareholders}</span></div>
+        <div class="kv"><span>${A.alone === 'partners' ? 'Managers' : 'Manager'}</span><span>${managers || '—'}</span></div>
+        <div class="kv"><span>Bank signatory</span><span>${A.alone === 'partners' ? 'Same as managers' : A.signatory === 'you' ? esc(you()) : 'Manager and you'}</span></div>
+      </section>
+      <section><div class="sh"><h2>Your subscription</h2><button class="btn sm ghost" type="button" data-to="3">Edit</button></div>
+        <div class="kv"><span>Launch ${p.name}</span><span class="num">${p.price} MAD / month</span></div>
+        <div class="kv"><span>Commitment</span><span>12 months</span></div>
+        ${addons.length ? `<div class="kv"><span>Additional services</span><span>${addons.join('<br>')}<br><small style="font-weight:400;color:var(--ink-2)">Quoted separately</small></span></div>` : ''}
+        <div class="kv"><span>Government charges</span><span>Billed separately</span></div>
+      </section>
+      <section class="pay">
+        <div class="kv"><span>First subscription payment</span><span class="num">${mad(p.price)}</span></div>
+        <div class="kv"><span>12-month subscription total</span><span class="num">${mad(p.price * 12)}</span></div>
+      </section>
+    </div>
+    <div class="checks">
+      <label><input type="checkbox" data-check="docs" ${A.checks.docs ? 'checked' : ''}><span>I've reviewed the <button class="link-btn" type="button" id="drafts" style="padding:0;color:var(--accent);text-decoration:underline">draft documents</button> prepared from my answers.</span></label>
+      <label><input type="checkbox" data-check="accurate" ${A.checks.accurate ? 'checked' : ''}><span>The information in this application is accurate.</span></label>
+      <label><input type="checkbox" data-check="terms" ${A.checks.terms ? 'checked' : ''}><span>I accept the ZidStep Launch terms and authorise the legal partner to prepare and file my company documents.</span></label>
+    </div>
+    ${nav('Back', `Pay ${mad(p.price)} and submit`, okAll, 'submit')}
+    <p class="sim">Prototype: submission, signature and payment are simulated. Steps and timing are illustrative.</p>`;
+  }
+  function dialog(html, bindFn) {
+    const prev = document.activeElement;
+    $('#layer').innerHTML = `<div class="scrim" id="scrim"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgH">${html}</div></div>`;
+    const close = () => { $('#layer').innerHTML = ''; document.removeEventListener('keydown', onKey); prev && prev.focus(); };
+    const onKey = (e) => { if (e.key === 'Escape') close(); };
+    document.addEventListener('keydown', onKey);
+    $('#scrim').onclick = (e) => { if (e.target.id === 'scrim' || e.target.closest('[data-close]')) close(); };
+    const f = $('.dialog button, .dialog [tabindex]'); f && f.focus();
+    bindFn && bindFn(close);
+    return close;
+  }
+  bind[4] = () => {
+    $('#back').onclick = () => go(3);
+    $$('[data-to]').forEach((b) => b.onclick = () => go(+b.dataset.to));
+    $$('[data-check]').forEach((c) => c.onchange = () => { A.checks[c.dataset.check] = c.checked; save(); $("#submit").disabled = !(A.checks.docs && A.checks.accurate && A.checks.terms); });
+    $('#drafts').onclick = (e) => {
+      e.preventDefault();
+      const managers = A.holders.filter((h) => A.alone === 'partners' ? h.role === 'Manager' : true).map((h) => esc(h.me ? you() : h.name)).join(', ');
+      dialog(`<h2 id="dlgH">Draft statutes · summary</h2><p style="margin:0;color:var(--ink-2);font-size:14px">Generated from your answers. The legal partner finalises the full text with you before signature.</p>
+        <div class="doctext"><b>Company:</b> ${esc(companyName())}, ${esc(structure())}<br><b>Purpose:</b> ${esc(A.activity || (CATS.find((c) => c[0] === A.cat) || [, ''])[1])}<br><b>Registered office:</b> ${esc(officeLabel())}${A.city ? ', ' + esc(A.city) : ''}<br><b>Share capital:</b> ${mad(A.capital)}<br><b>Shareholders:</b> ${A.holders.map((h) => `${esc(h.me ? you() : h.name)} (${h.pct}%)`).join(', ')}<br><b>Management:</b> ${managers}<br><b>Duration:</b> to be set in the final statutes</div>
+        <div class="row" style="justify-content:flex-end"><button class="btn primary" type="button" data-close>Close</button></div>`);
+    };
+    $('#submit').onclick = submit;
+  };
+  function submit() {
+    const p = PLANS[A.plan];
+    dialog(`<div class="center" aria-live="polite"><div class="spinner" aria-hidden="true"></div><h2 id="dlgH">Processing payment…</h2><p style="color:var(--ink-2);margin:0">${mad(p.price)} · simulated, no card is charged</p></div>`);
+    setTimeout(() => {
+      const secs = Math.round((Date.now() - A.started) / 1000);
+      const app = {
+        submittedAt: new Date().toISOString(), took: Math.floor(secs / 60) + ' min ' + (secs % 60) + ' s',
+        first: A.id.first || 'there', name: companyName() === 'To be decided' ? '' : A.name, structure: structure(), activity: A.activity || (CATS.find((c) => c[0] === A.cat) || [, ''])[1],
+        city: A.city, capital: A.capital, office: A.office, partners: A.holders.filter((h) => !h.me).map((h) => ({ name: h.name, email: h.email, pct: h.pct })),
+        plan: 'Launch ' + p.name, price: p.price, addons: Object.keys(A.addons).filter((k) => A.addons[k])
+      };
+      try {
+        localStorage.setItem('zs.launchApp', JSON.stringify(app));
+        localStorage.setItem('zs.track', JSON.stringify('launch'));
+        localStorage.removeItem(KEY);
+      } catch (e) { /* if storage is blocked the dashboard falls back to its sample company */ }
+      $('#layer').innerHTML = `<div class="scrim"><div class="dialog center" role="dialog" aria-modal="true" aria-labelledby="dlgH"><div style="width:44px;height:44px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;margin:4px auto 14px">${ic('check')}</div><h2 id="dlgH">Application received</h2><p style="color:var(--ink-2);margin:0 0 18px">Submitted in ${app.took}. Opening your Launch dashboard…</p><a class="btn primary" href="../index.html#formation" id="toDash">Go to my dashboard${ic('arrow')}</a></div></div>`;
+      $('#toDash').focus();
+      setTimeout(() => { location.href = '../index.html#formation'; }, 1800);
+    }, 1500);
+  }
+
+  /* ---------- chrome ---------- */
+  $('#stepper').onclick = (e) => { const b = e.target.closest('[data-go]'); if (b && !b.disabled) go(+b.dataset.go); };
+  $('#saveExit').onclick = () => { save(); toast('Saved. Come back any time to pick up where you left off.'); setTimeout(() => { location.href = 'launch.html'; }, 900); };
+  const FAQ = [
+    ['How long does company creation take?', 'Once your file is complete, the legal partner handles the name check, statutes, capital deposit and registration. You follow every step in your dashboard; timing depends on the administrations involved.'],
+    ['Why do you need my ID?', 'The legal partner and the bank must verify who the founders and managers are. Reading your document saves you typing; you check every field.'],
+    ['Is the structure final?', 'No. SARL AU or SARL is a first suggestion based on your answers. It is reviewed with you before anything is filed.'],
+    ['Can I talk to a person?', 'Yes. Your formation advisor is reachable from your dashboard once you apply, in French, Arabic or English.']
+  ];
+  const helpBtn = $('#helpBtn'), pop = $('#helpPop');
+  pop.innerHTML = `<h2>${ic('spark')}Copilot · common questions</h2>${FAQ.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}`;
+  helpBtn.onclick = () => { const open = pop.hidden; pop.hidden = !open; helpBtn.setAttribute('aria-expanded', String(open)); if (open) pop.querySelector('summary').focus(); };
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) { pop.hidden = true; helpBtn.setAttribute('aria-expanded', 'false'); helpBtn.focus(); } });
+
+  if (A.step > 0) { ensureHolders(); }
+  render();
+})();
+</script>
+</body>
+</html>

@@ -41,6 +41,7 @@
     total12: L('Total sur 12 mois', '12-month total'),
     commit12: L('engagement de 12 mois', '12-month commitment'),
     try: (n) => L(`Essayer ${n} dans la démo`, `Try ${n} in the demo`),
+    start: (n) => L(`Commencer avec ${n}`, `Start with ${n}`),
     details: (n) => L(`Voir le détail de ${n}`, `View ${n} details`),
     demoNote: L("La démo s'ouvre sur son écran Formules, en anglais, avec des données bancaires simulées.", 'The demo opens on its Plans screen, in English, with simulated banking data.'),
     caveat: L(
@@ -128,7 +129,9 @@
 
   function tierCard(tier, i) {
     const u = UI();
-    const action = P.action === 'demo'
+    const action = P.action === 'start'
+      ? `<a class="btn pp-act${tier.label ? ' pp-act-main' : ''}" href="start.html?plan=${encodeURIComponent(String(tier.name).toLowerCase())}"><span>${esc(u.start(P.name + ' ' + tier.name))}</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>`
+      : P.action === 'demo'
       ? `<a class="btn pp-act${tier.label ? ' pp-act-main' : ''}" href="${DEMO_PLANS}"><span>${esc(u.try(tier.name))}</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>`
       : `<button class="btn pp-act${tier.label ? ' pp-act-main' : ''}" type="button" data-details="${i}"><span>${esc(u.details(tier.name))}</span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></button>`;
     return `<article class="pp-tier${tier.label ? ' pp-tier-mid' : ''}${highlighted === i ? ' is-hl' : ''}" aria-labelledby="tier-${i}">
