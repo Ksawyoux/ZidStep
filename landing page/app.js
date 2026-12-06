@@ -398,53 +398,11 @@
     });
   });
 
-  /* ---------- plans: each track opens its three formulas ----------
-     Same formulas as the prototype's Plans screen. No prices: they are a draft until launch. */
-  const TIERS = () => ({
-    launch: [
-      ['Launch Essential', [L('Création de société guidée', 'Guided company creation'), L('Demande de compte pro CIH', 'CIH business account application'), L('1 carte physique, 1 carte virtuelle', '1 physical card, 1 virtual card'), L('15 factures par mois', '15 invoices a month'), L('Scan de reçus : 10 par mois', 'Receipt scanning: 10 a month'), L('Copilot : limité', 'Copilot: limited')]],
-      ['Launch Plus', [L('Tout Essential, et :', 'Everything in Essential, plus:'), L('5 cartes virtuelles', '5 virtual cards'), L('100 factures par mois', '100 invoices a month'), L("Tenue comptable jusqu'à 30 écritures par mois", 'Bookkeeping up to 30 entries a month'), L('Déclarations fiscales standard', 'Standard tax filings'), L('1 consultation juridique par trimestre', '1 legal consultation a quarter')]],
-      ['Launch Premium', [L('Tout Plus, et :', 'Everything in Plus, plus:'), L('3 cartes physiques, 15 virtuelles', '3 physical, 15 virtual cards'), L('Factures illimitées', 'Unlimited invoices'), L("Paie jusqu'à 5 salariés", 'Payroll up to 5 employees'), L('1 consultation juridique par mois', '1 legal consultation a month'), L('Conseiller dédié', 'Dedicated advisor')]]
-    ],
-    business: [
-      ['Business Free', [L('Demande de compte professionnel', 'Business account application'), L('1 carte physique, 1 carte virtuelle', '1 physical card, 1 virtual card'), L('5 factures par mois', '5 invoices a month'), L('Tableau de bord essentiel', 'Basic dashboard'), L('Copilot : 5 demandes par mois', 'Copilot: 5 requests a month')]],
-      ['Business Pro', [L('3 utilisateurs, 5 cartes virtuelles', '3 users, 5 virtual cards'), L('Factures et relances illimitées', 'Unlimited invoices and reminders'), L('Catégorisation automatique des dépenses', 'Automatic expense categories'), L('Prévision de trésorerie à 30 jours', '30-day cash flow forecast'), L('Accès pour votre comptable', 'Accountant access'), L('Copilot : 50 demandes par mois', 'Copilot: 50 requests a month')]],
-      ['Business Max', [L('10 utilisateurs, 3 cartes physiques, 20 virtuelles', '10 users, 3 physical, 20 virtual cards'), L("Circuits d'approbation des paiements", 'Payment approval workflows'), L('Prévision à 90 jours', '90-day forecast'), L('Intégrations comptables avancées', 'Advanced accounting integrations'), L('Copilot : 200 demandes par mois', 'Copilot: 200 requests a month')]]
-    ],
-    enterprise: [
-      ['Enterprise Team', [L('5 à 20 salariés, 10 utilisateurs', '5–20 employees, 10 users'), L('3 départements avec budgets', '3 departments with budgets'), L("2 niveaux d'approbation", '2 approval levels'), L('Fournisseurs et paiements groupés', 'Suppliers and batch payments'), L('Prévision à 90 jours', '90-day forecast')]],
-      ['Enterprise Scale', [L('20 à 75 salariés, 30 utilisateurs', '20–75 employees, 30 users'), L("10 départements, 5 niveaux d'approbation", '10 departments, 5 approval levels'), L("Détection d'anomalies", 'Anomaly detection'), L('Intégration ERP standard', 'Standard ERP integration'), L('Prévision à 180 jours, chargé de compte', '180-day forecast, account manager')]],
-      ['Enterprise Corporate', [L('Au-delà de 75 salariés', '75+ employees'), L('Utilisateurs, cartes et approbations sur mesure', 'Custom users, cards and approvals'), L('Prévision à 365 jours', '365-day forecast'), L('Accès API avancé', 'Advanced API access'), L('Niveaux de service contractuels', 'Contractual service levels')]]
-    ]
-  });
-  const tiers = $('#tiers'), trackBtns = $$('.offer-more'), tiersCta = $('#tiersCta');
-  tiersCta.addEventListener('click', (e) => { if (!CTA_TARGETS[tiersCta.dataset.target]) { e.preventDefault(); toast(t('soon')); } });
-  let openTrack = null;
-  function renderTiers() {
-    if (!openTrack) return;
-    const name = openTrack[0].toUpperCase() + openTrack.slice(1);
-    $('#tiersTitle').textContent = L(`Les formules ${name}`, `${name} plans`);
-    // the track's one action lives here, next to the formulas, instead of on every card
-    const [cta, label] = { launch: ['create', L('Créer ma société', 'Start my company')], business: ['existing', L('Ouvrir un compte', 'Open an account')], enterprise: ['enterprise', L('Nous contacter', 'Contact us')] }[openTrack];
-    tiersCta.dataset.target = cta;
-    tiersCta.href = CTA_TARGETS[cta] || '#';
-    $('span', tiersCta).textContent = label;
-    $('#tiersGrid').innerHTML = TIERS()[openTrack].map(([n, f]) =>
-      `<div class="tier"><h4>${esc(n)}</h4><ul>${f.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
-  }
-  function setTrack(k) {
-    openTrack = openTrack === k ? null : k;
-    trackBtns.forEach((b) => b.setAttribute('aria-expanded', String(b.dataset.track === openTrack)));
-    tiers.hidden = !openTrack;
-    tiers.dataset.track = openTrack || '';
-    renderTiers();
-    if (openTrack) tiers.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
-  }
-  trackBtns.forEach((b) => b.addEventListener('click', () => setTrack(b.dataset.track)));
-  // "+ More advantages" only ever opens its track's formulas; closing stays on the Explore button
+  /* ---------- plans: each card links to its family page; "+ More advantages" lists extra benefits in place ---------- */
   $$('.offer-plus').forEach((b) => b.addEventListener('click', () => {
-    if (openTrack === b.dataset.track) tiers.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
-    else setTrack(b.dataset.track);
+    const open = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', String(open));
+    document.getElementById(b.getAttribute('aria-controls')).hidden = !open;
   }));
 
   /* ---------- language ---------- */
@@ -459,7 +417,8 @@
     render(+range.value);
     setPlayIcon(Boolean(timer));
     setMenu(mobileNav.classList.contains('open'));
-    renderTiers();
+    // the family pages open in the language chosen here
+    $$('[data-plan-page]').forEach((a) => { a.href = `${a.dataset.planPage}?lang=${lang}`; });
     $('#langCur').textContent = t('langCur');
     langBtn.setAttribute('aria-label', t('langAria'));
     $$('#ddLang [data-lang]').forEach((b) => b.setAttribute('aria-current', String(b.dataset.lang === lang)));

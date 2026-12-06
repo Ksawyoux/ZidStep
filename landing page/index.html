@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@800&text=ZidStep&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&display=swap">
-<link rel="stylesheet" href="styles.css?v=41">
+<link rel="stylesheet" href="styles.css?v=42">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -433,8 +433,9 @@
             <li><svg class="i"><use href="#i-check"/></svg>Suivi de l'immatriculation</li>
             <li><svg class="i"><use href="#i-check"/></svg>Accompagnement administratif</li>
           </ul>
-          <button class="offer-plus" type="button" data-track="launch" aria-controls="tiers"><svg class="i"><use href="#i-plus"/></svg><span>Plus d'avantages</span></button>
-          <button class="offer-more" type="button" data-track="launch" aria-expanded="false" aria-controls="tiers"><span>Explorer Launch</span><svg class="i"><use href="#i-arrow"/></svg></button>
+          <button class="offer-plus" type="button" aria-expanded="false" aria-controls="moreLaunch"><svg class="i"><use href="#i-plus"/></svg><span>Plus d'avantages</span></button>
+          <ul class="offer-extra" id="moreLaunch" hidden><li><svg class="i"><use href="#i-check"/></svg>Documents juridiques standard</li><li><svg class="i"><use href="#i-check"/></svg>Rappels des échéances fiscales</li><li><svg class="i"><use href="#i-check"/></svg>Stockage de documents en ligne</li><li><svg class="i"><use href="#i-check"/></svg>Assistant IA pour votre activité</li></ul>
+          <a class="offer-more" href="launch.html" data-plan-page="launch.html"><span>Explorer Launch</span><svg class="i"><use href="#i-arrow"/></svg></a>
         </article>
         <article class="offer o-cobalt rv">
           <div class="offer-art oa-one" aria-hidden="true"><img src="assets/zidstep-card-silver.png" alt="" width="880" height="555" loading="lazy" decoding="async"></div>
@@ -446,8 +447,9 @@
             <li><svg class="i"><use href="#i-check"/></svg>Prévisions de trésorerie</li>
             <li><svg class="i"><use href="#i-check"/></svg>Comptabilité et TVA</li>
           </ul>
-          <button class="offer-plus" type="button" data-track="business" aria-controls="tiers"><svg class="i"><use href="#i-plus"/></svg><span>Plus d'avantages</span></button>
-          <button class="offer-more" type="button" data-track="business" aria-expanded="false" aria-controls="tiers"><span>Explorer Business</span><svg class="i"><use href="#i-arrow"/></svg></button>
+          <button class="offer-plus" type="button" aria-expanded="false" aria-controls="moreBusiness"><svg class="i"><use href="#i-plus"/></svg><span>Plus d'avantages</span></button>
+          <ul class="offer-extra" id="moreBusiness" hidden><li><svg class="i"><use href="#i-check"/></svg>Notifications en temps réel</li><li><svg class="i"><use href="#i-check"/></svg>Tableau de bord financier</li><li><svg class="i"><use href="#i-check"/></svg>Scan de reçus</li><li><svg class="i"><use href="#i-check"/></svg>Exports comptables</li></ul>
+          <a class="offer-more" href="business.html" data-plan-page="business.html"><span>Explorer Business</span><svg class="i"><use href="#i-arrow"/></svg></a>
         </article>
         <article class="offer o-indigo rv">
           <div class="offer-art oa-fan" aria-hidden="true"><img class="f3" src="assets/zidstep-card.png" alt="" width="880" height="555" loading="lazy" decoding="async"><img class="f2" src="assets/zidstep-card.png" alt="" width="880" height="555" loading="lazy" decoding="async"><img class="f1" src="assets/zidstep-card.png" alt="" width="880" height="555" loading="lazy" decoding="async"></div>
@@ -459,15 +461,12 @@
             <li><svg class="i"><use href="#i-check"/></svg>Budgets par département</li>
             <li><svg class="i"><use href="#i-check"/></svg>Paiements groupés</li>
           </ul>
-          <button class="offer-plus" type="button" data-track="enterprise" aria-controls="tiers"><svg class="i"><use href="#i-plus"/></svg><span>Plus d'avantages</span></button>
-          <button class="offer-more" type="button" data-track="enterprise" aria-expanded="false" aria-controls="tiers"><span>Explorer Enterprise</span><svg class="i"><use href="#i-arrow"/></svg></button>
+          <button class="offer-plus" type="button" aria-expanded="false" aria-controls="moreEnterprise"><svg class="i"><use href="#i-plus"/></svg><span>Plus d'avantages</span></button>
+          <ul class="offer-extra" id="moreEnterprise" hidden><li><svg class="i"><use href="#i-check"/></svg>Piste d'audit</li><li><svg class="i"><use href="#i-check"/></svg>Rapprochement des reçus</li><li><svg class="i"><use href="#i-check"/></svg>Gestion des fournisseurs</li><li><svg class="i"><use href="#i-check"/></svg>Préparation des paiements de paie</li></ul>
+          <a class="offer-more" href="enterprise.html" data-plan-page="enterprise.html"><span>Explorer Enterprise</span><svg class="i"><use href="#i-arrow"/></svg></a>
         </article>
       </div>
-      <div class="tiers" id="tiers" hidden>
-        <div class="tiers-h"><div><h3 id="tiersTitle"></h3><p class="fine">Aperçu indicatif : le contenu des formules peut encore évoluer.</p></div><a class="btn btn-white" id="tiersCta" href="#"><span>Créer ma société</span><svg class="i"><use href="#i-arrow"/></svg></a></div>
-        <div class="tiers-grid" id="tiersGrid"></div>
-      </div>
-      <p class="fine offers-note">Les tarifs détaillés seront disponibles au lancement.</p>
+      <p class="fine offers-note">Les tarifs de chaque formule sont détaillés sur sa page.</p>
     </div>
   </section>
 
@@ -574,7 +573,7 @@
   </div>
 </footer>
 
-<script src="en.js?v=41"></script>
-<script src="app.js?v=41"></script>
+<script src="en.js?v=42"></script>
+<script src="app.js?v=42"></script>
 </body>
 </html>
