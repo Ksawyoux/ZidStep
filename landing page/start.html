@@ -362,9 +362,28 @@ details.why p{margin:8px 0 0}
   });
   let A;
   try { A = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || 'null') || {}); } catch (e) { A = blank(); }
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(A));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function selectPlan(plan) {
+    if (A.plan !== plan) {
+      A.plan = plan;
+      A.checks.terms = false;
+    }
+  }
+
   const planParam = new URLSearchParams(location.search).get('plan');
-  if (planParam && PLANS[planParam] && !A.plan) A.plan = planParam;
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(A)); } catch (e) { /* storage full or blocked: the page still works, it just won't resume */ } };
+  if (Object.hasOwn(PLANS, planParam) && !history.state?.launchPlanApplied) {
+    selectPlan(planParam);
+    // Apply the pricing-page choice once so reloading keeps later edits to the draft.
+    if (save()) history.replaceState({ ...history.state, launchPlanApplied: true }, '');
+  }
 
   const you = () => [A.id.first, A.id.last].filter(Boolean).join(' ') || 'You';
   const suggestedStructure = () => A.alone === 'alone' ? 'SARL AU' : A.alone === 'partners' ? 'SARL' : '';
@@ -734,7 +753,7 @@ details.why p{margin:8px 0 0}
   }
   bind[3] = () => {
     $('#back').onclick = () => go(2);
-    $$('[data-plan]').forEach((b) => b.onclick = () => { A.plan = b.dataset.plan; save(); render(); $(`[data-plan="${A.plan}"]`).focus(); });
+    $$('[data-plan]').forEach((b) => b.onclick = () => { selectPlan(b.dataset.plan); save(); render(); $(`[data-plan="${A.plan}"]`).focus(); });
     $$('[data-addon]').forEach((c) => c.onchange = () => { A.addons[c.dataset.addon] = c.checked; save(); });
     $('#next').onclick = () => go(4);
   };
