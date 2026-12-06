@@ -160,6 +160,7 @@ window.ZS_EN = {
   'Compte professionnel CIH': 'CIH business account',
   "Suivi de l'immatriculation": 'Registration tracking',
   'Accompagnement administratif': 'Administrative support',
+  "Plus d'avantages": 'More advantages',
   'Créer ma société': 'Start my company',
   'Explorer Launch': 'Explore Launch',
   'Prévisions de trésorerie': 'Cash flow forecasting',

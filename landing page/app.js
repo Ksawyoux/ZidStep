@@ -441,6 +441,11 @@
     if (openTrack) tiers.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
   }
   trackBtns.forEach((b) => b.addEventListener('click', () => setTrack(b.dataset.track)));
+  // "+ More advantages" only ever opens its track's formulas; closing stays on the Explore button
+  $$('.offer-plus').forEach((b) => b.addEventListener('click', () => {
+    if (openTrack === b.dataset.track) tiers.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
+    else setTrack(b.dataset.track);
+  }));
 
   /* ---------- language ---------- */
   const langBtn = $('#lang');
