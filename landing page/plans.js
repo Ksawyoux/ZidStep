@@ -27,7 +27,6 @@
   const L = (fr, en) => (lang === 'en' ? en : fr);
 
   const UI = () => ({
-    back: L('Toutes les offres', 'All plans'),
     families: L('Familles de formules', 'Plan families'),
     compare: L('Comparer les formules', 'Compare plans'),
     compareAll: L('Comparer toutes les fonctionnalités', 'Compare all features'),
@@ -60,8 +59,7 @@
     tierCol: (n) => `${P.name} ${n}`,
     noDiff: L('Aucune différence dans ce groupe.', 'No differences in this group.'),
     langCur: L('FR', 'EN'), langAria: L('Langue : Français', 'Language: English'),
-    menuOpen: L('Ouvrir le menu', 'Open menu'), menuClose: L('Fermer le menu', 'Close menu'),
-    soon: L("Le parcours d'inscription est en préparation. Il sera disponible très bientôt.", 'Sign-up is being prepared. It will be available very soon.')
+    menuOpen: L('Ouvrir le menu', 'Open menu'), menuClose: L('Fermer le menu', 'Close menu')
   });
 
   // French groups digits with a no-break space, English with commas (matches the source tables).
@@ -183,7 +181,6 @@
   function render() {
     const u = UI();
     const nav = `<nav class="pp-sub" aria-label="${u.families}">
-        <a class="pp-back" href="${pageHref('index.html#offres')}"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>${u.back}</a>
         <div class="pp-seg">${FAMILIES.map((f) => `<a href="${pageHref(`${f}.html`)}"${f === FAM ? ' aria-current="page"' : ''}>${window.ZS_PLANS[f].name}</a>`).join('')}</div>
       </nav>`;
     const steps = P.steps ? `<ol class="pp-steps">${P.steps.map((s) => `<li>${esc(tx(s))}</li>`).join('')}</ol>` : '';
@@ -196,9 +193,9 @@
     $('#main').innerHTML = `
       <section class="pp-hero pp-${FAM}" aria-labelledby="h-plan">
         <div class="wrap">
-          ${nav}
           <div class="pp-hero-in">
             <div class="pp-copy">
+              ${nav}
               <p class="pp-eyebrow">${esc(tx(P.eyebrow))}</p>
               <h1 id="h-plan">${esc(tx(P.headline))}</h1>
               <p class="pp-aud">${esc(tx(P.audience))}</p>
@@ -272,16 +269,6 @@
       region.focus({ preventScroll: true });
     }));
   }
-
-  /* ---------- toast for calls to action that are not live yet ---------- */
-  let toastTimer;
-  function toast(msg) {
-    let el = $('.toast');
-    if (!el) { el = document.createElement('div'); el.className = 'toast'; el.setAttribute('role', 'status'); document.body.append(el); }
-    el.textContent = msg;
-    clearTimeout(toastTimer); toastTimer = setTimeout(() => el.remove(), 3600);
-  }
-  $$('[data-cta]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); toast(UI().soon); }));
 
   /* ---------- header: same behaviour as the homepage ---------- */
   const top = $('#top'), menuBtn = $('#menuBtn'), mobileNav = $('#mobileNav');

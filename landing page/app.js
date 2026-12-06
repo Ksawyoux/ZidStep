@@ -3,7 +3,7 @@
 
   /* Where each call to action leads. Left empty until the sign-up flow is decided;
      an empty target shows a short "coming soon" message instead of a dead link. */
-  const CTA_TARGETS = { create: '', existing: '', enterprise: '' };
+  const CTA_TARGETS = { create: '#offres', existing: '', enterprise: '' };
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
